@@ -1,0 +1,40 @@
+#!/bin/zsh
+set -euo pipefail
+cd "${0:A:h}"
+mkdir -p logs environment metadata manifests data/{source,processed,blinded,mapping} raw_outputs checkpoints predictions pilot publication interactive_report reproducibility results analysis/{primary_8192,extended_12000,sensitivity} figures/scientific
+py=$PWD/.venv/bin/python
+case "${1:-status}" in
+ setup)
+   uv sync --frozen --python 3.12
+   mkdir -p data/model
+   ./scripts/environment.sh
+   "$py" scripts/acquire.py
+   if [[ ! -e metadata/engine.py ]]; then
+     curl -fsSL https://huggingface.co/spaces/google/cellgemma/raw/328fef021e6f56f780da3a6f27a67b7c7a2c3d1d/engine.py -o metadata/engine.py
+   fi
+   print '3bc6cb059d7aacdde6b52d7f385fa4d92f5e94680f6fb1fcfd5f50b61589486a  metadata/engine.py'|shasum -a 256 -c -
+   "$py" -m src.metadata_prep
+   "$py" -m src.measured
+   "$py" -m src.study prepare
+   "$py" -m scripts.verify_sources
+   ;;
+ validate)
+   "$py" -m pytest -q
+   "$py" -m src.study validate
+   "$py" -m scripts.verify_sources
+   ;;
+ status)
+   if [[ -f logs/worker.pid ]]; then ps -p "$(cat logs/worker.pid)" -o pid,etime,comm || true; fi
+   "$py" -m src.study status
+   ;;
+ run|resume)
+   [[ -s data/blinded/measured.npz && -s manifests/model.json && -s metadata/decision.json ]] || { print 'Complete setup first'; exit 1; }
+   "$py" scripts/launch.py
+   ;;
+ pilot) /usr/bin/caffeinate -i "$py" -m src.study pilot ;;
+ decode) "$py" -m src.study decode ;;
+ analyze) "$py" -m src.statistics_pipeline analyze ;;
+ verify) "$py" -m pytest -q; "$py" -m src.study verify; "$py" -m scripts.check_reconstruction; "$py" -m scripts.verify_reference; "$py" -m src.statistics_pipeline verify; "$py" -m src.visuals verify; "$py" -m scripts.release_check ;;
+ report) "$py" -m src.report; "$py" -m src.explorer all; "$py" -m src.visuals all ;;
+ *) print 'Use setup | validate | pilot | run | status | resume | decode | analyze | report | verify'; exit 1;;
+esac

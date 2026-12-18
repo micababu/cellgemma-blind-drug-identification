@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-18T09:30:21.568628+00:00",
+  "sha256": {
+    "metadata/eligibility.md": "f2702ec996bf501e28045e275c83f5e05709855e4c283cda8a4cf30b16a7206a",
+    "metadata/panel.json": "2de7eaa1561a1af36f33ca5ed5709916f37eda65de55ca6c28129fc3c206de33",
+    "metadata/pilot.json": "26fbadac3a2659af51a155edc4b4b4a6a54becbce815163e80f343e572824629",
+    "metadata/conditions.json": "7767ac5a44c970da233a30cd2ab1cbcda66880d37703fdf19dbd7bec7efc21fa",
+    "metadata/sample_counts.json": "652ee47d3b0cd65460f3c9de1c5038761164752ea5382182b2bd6b29c5d2d20a",
+    "metadata/dataset_files.json": "b39a7586169027714971fd22d48565b580e0b5f04f3d17eb821811055b7dfb2e"
+  }
+}

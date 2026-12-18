@@ -1,0 +1,10 @@
+Copyright 2026 Michał Babula. All rights reserved in original project material
+pending the author's choice of a public license. No rights in third-party
+material are claimed. Scripts referencing third-party resources do not grant
+redistribution rights for model files, decoder weights or experimental data.
+
+The expression decoder and prompt assembly adapt Google CellGemma example
+code under Apache License 2.0. See THIRD_PARTY_APACHE_2.txt and src/cell.py.
+Changes include source validation, deterministic input checks, cleaning and
+quality control. The original source is available at
+https://huggingface.co/google/cellgemma-e4b/tree/6212145e0131d3744171739ea5232afc6aaa7c76.

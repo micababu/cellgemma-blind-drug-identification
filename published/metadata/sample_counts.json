@@ -1,0 +1,467 @@
+{
+  "control": "[('DMSO_TF', 0.0, 'uM')]",
+  "controls_by_plate": {
+    "plate1": 4862,
+    "plate10": 4967,
+    "plate11": 4846,
+    "plate12": 4023,
+    "plate13": 2627,
+    "plate14": 2687,
+    "plate2": 7080,
+    "plate3": 2138,
+    "plate4": 5033,
+    "plate5": 5418,
+    "plate6": 6420,
+    "plate7": 2360,
+    "plate8": 4528,
+    "plate9": 3146
+  },
+  "total_controls": 60135,
+  "control_samples": [
+    {
+      "plate": "plate1",
+      "sample": "smp_1589",
+      "n": 2306
+    },
+    {
+      "plate": "plate1",
+      "sample": "smp_1590",
+      "n": 2556
+    },
+    {
+      "plate": "plate10",
+      "sample": "smp_2453",
+      "n": 3607
+    },
+    {
+      "plate": "plate10",
+      "sample": "smp_2454",
+      "n": 1360
+    },
+    {
+      "plate": "plate11",
+      "sample": "smp_2549",
+      "n": 2422
+    },
+    {
+      "plate": "plate11",
+      "sample": "smp_2550",
+      "n": 2424
+    },
+    {
+      "plate": "plate12",
+      "sample": "smp_2645",
+      "n": 1814
+    },
+    {
+      "plate": "plate12",
+      "sample": "smp_2646",
+      "n": 2209
+    },
+    {
+      "plate": "plate13",
+      "sample": "smp_2669",
+      "n": 1508
+    },
+    {
+      "plate": "plate13",
+      "sample": "smp_2670",
+      "n": 1119
+    },
+    {
+      "plate": "plate14",
+      "sample": "smp_2837",
+      "n": 1128
+    },
+    {
+      "plate": "plate14",
+      "sample": "smp_2838",
+      "n": 1559
+    },
+    {
+      "plate": "plate2",
+      "sample": "smp_1685",
+      "n": 3754
+    },
+    {
+      "plate": "plate2",
+      "sample": "smp_1686",
+      "n": 3326
+    },
+    {
+      "plate": "plate3",
+      "sample": "smp_1781",
+      "n": 1101
+    },
+    {
+      "plate": "plate3",
+      "sample": "smp_1782",
+      "n": 1037
+    },
+    {
+      "plate": "plate4",
+      "sample": "smp_1877",
+      "n": 2443
+    },
+    {
+      "plate": "plate4",
+      "sample": "smp_1878",
+      "n": 2590
+    },
+    {
+      "plate": "plate5",
+      "sample": "smp_1973",
+      "n": 2365
+    },
+    {
+      "plate": "plate5",
+      "sample": "smp_1974",
+      "n": 3053
+    },
+    {
+      "plate": "plate6",
+      "sample": "smp_2069",
+      "n": 2907
+    },
+    {
+      "plate": "plate6",
+      "sample": "smp_2070",
+      "n": 3513
+    },
+    {
+      "plate": "plate7",
+      "sample": "smp_2165",
+      "n": 1063
+    },
+    {
+      "plate": "plate7",
+      "sample": "smp_2166",
+      "n": 1297
+    },
+    {
+      "plate": "plate8",
+      "sample": "smp_2261",
+      "n": 1844
+    },
+    {
+      "plate": "plate8",
+      "sample": "smp_2262",
+      "n": 2684
+    },
+    {
+      "plate": "plate9",
+      "sample": "smp_2357",
+      "n": 1752
+    },
+    {
+      "plate": "plate9",
+      "sample": "smp_2358",
+      "n": 1394
+    }
+  ],
+  "treatment_samples": {
+    "[('Bortezomib', 0.05, 'uM')]": [
+      {
+        "plate": "plate1",
+        "sample": "smp_1555",
+        "n": 1069
+      }
+    ],
+    "[('Bortezomib', 0.5, 'uM')]": [
+      {
+        "plate": "plate2",
+        "sample": "smp_1651",
+        "n": 2288
+      }
+    ],
+    "[('Bortezomib', 5.0, 'uM')]": [
+      {
+        "plate": "plate3",
+        "sample": "smp_1747",
+        "n": 366
+      }
+    ],
+    "[('Ixazomib', 0.05, 'uM')]": [
+      {
+        "plate": "plate1",
+        "sample": "smp_1569",
+        "n": 904
+      }
+    ],
+    "[('Ixazomib', 0.5, 'uM')]": [
+      {
+        "plate": "plate2",
+        "sample": "smp_1665",
+        "n": 3536
+      }
+    ],
+    "[('Ixazomib', 5.0, 'uM')]": [
+      {
+        "plate": "plate3",
+        "sample": "smp_1761",
+        "n": 710
+      }
+    ],
+    "[('Trametinib', 0.05, 'uM')]": [
+      {
+        "plate": "plate1",
+        "sample": "smp_1529",
+        "n": 1291
+      },
+      {
+        "plate": "plate10",
+        "sample": "smp_2427",
+        "n": 1133
+      }
+    ],
+    "[('Trametinib', 0.5, 'uM')]": [
+      {
+        "plate": "plate11",
+        "sample": "smp_2523",
+        "n": 1997
+      },
+      {
+        "plate": "plate2",
+        "sample": "smp_1625",
+        "n": 2053
+      }
+    ],
+    "[('Trametinib', 5.0, 'uM')]": [
+      {
+        "plate": "plate12",
+        "sample": "smp_2619",
+        "n": 4230
+      },
+      {
+        "plate": "plate3",
+        "sample": "smp_1721",
+        "n": 1977
+      }
+    ],
+    "[('Binimetinib', 0.05, 'uM')]": [
+      {
+        "plate": "plate1",
+        "sample": "smp_1518",
+        "n": 1727
+      },
+      {
+        "plate": "plate10",
+        "sample": "smp_2447",
+        "n": 3637
+      }
+    ],
+    "[('Binimetinib', 0.5, 'uM')]": [
+      {
+        "plate": "plate11",
+        "sample": "smp_2543",
+        "n": 2639
+      },
+      {
+        "plate": "plate2",
+        "sample": "smp_1614",
+        "n": 2285
+      }
+    ],
+    "[('Binimetinib', 5.0, 'uM')]": [
+      {
+        "plate": "plate12",
+        "sample": "smp_2639",
+        "n": 4626
+      },
+      {
+        "plate": "plate3",
+        "sample": "smp_1710",
+        "n": 670
+      }
+    ],
+    "[('Dabrafenib', 0.05, 'uM')]": [
+      {
+        "plate": "plate1",
+        "sample": "smp_1525",
+        "n": 1932
+      }
+    ],
+    "[('Dabrafenib', 0.5, 'uM')]": [
+      {
+        "plate": "plate2",
+        "sample": "smp_1621",
+        "n": 1976
+      }
+    ],
+    "[('Dabrafenib', 5.0, 'uM')]": [
+      {
+        "plate": "plate3",
+        "sample": "smp_1717",
+        "n": 3647
+      }
+    ],
+    "[('Encorafenib', 0.05, 'uM')]": [
+      {
+        "plate": "plate1",
+        "sample": "smp_1526",
+        "n": 2265
+      }
+    ],
+    "[('Encorafenib', 0.5, 'uM')]": [
+      {
+        "plate": "plate2",
+        "sample": "smp_1622",
+        "n": 1
+      }
+    ],
+    "[('Encorafenib', 5.0, 'uM')]": [
+      {
+        "plate": "plate3",
+        "sample": "smp_1718",
+        "n": 3370
+      }
+    ],
+    "[('Capivasertib', 0.05, 'uM')]": [
+      {
+        "plate": "plate1",
+        "sample": "smp_1500",
+        "n": 1839
+      }
+    ],
+    "[('Capivasertib', 0.5, 'uM')]": [
+      {
+        "plate": "plate2",
+        "sample": "smp_1596",
+        "n": 3317
+      }
+    ],
+    "[('Capivasertib', 5.0, 'uM')]": [
+      {
+        "plate": "plate3",
+        "sample": "smp_1692",
+        "n": 683
+      }
+    ],
+    "[('Ipatasertib', 0.05, 'uM')]": [
+      {
+        "plate": "plate1",
+        "sample": "smp_1536",
+        "n": 1513
+      }
+    ],
+    "[('Ipatasertib', 0.5, 'uM')]": [
+      {
+        "plate": "plate2",
+        "sample": "smp_1632",
+        "n": 1139
+      }
+    ],
+    "[('Ipatasertib', 5.0, 'uM')]": [
+      {
+        "plate": "plate3",
+        "sample": "smp_1728",
+        "n": 2628
+      }
+    ],
+    "[('AZD-8055', 0.05, 'uM')]": [
+      {
+        "plate": "plate1",
+        "sample": "smp_1517",
+        "n": 2356
+      }
+    ],
+    "[('AZD-8055', 0.5, 'uM')]": [
+      {
+        "plate": "plate2",
+        "sample": "smp_1613",
+        "n": 2848
+      }
+    ],
+    "[('AZD-8055', 5.0, 'uM')]": [
+      {
+        "plate": "plate3",
+        "sample": "smp_1709",
+        "n": 1987
+      }
+    ],
+    "[('Sapanisertib', 0.05, 'uM')]": [
+      {
+        "plate": "plate1",
+        "sample": "smp_1537",
+        "n": 2256
+      }
+    ],
+    "[('Sapanisertib', 0.5, 'uM')]": [
+      {
+        "plate": "plate2",
+        "sample": "smp_1633",
+        "n": 1782
+      }
+    ],
+    "[('Sapanisertib', 5.0, 'uM')]": [
+      {
+        "plate": "plate3",
+        "sample": "smp_1729",
+        "n": 2839
+      }
+    ],
+    "[('Pemigatinib', 0.05, 'uM')]": [
+      {
+        "plate": "plate1",
+        "sample": "smp_1498",
+        "n": 1465
+      }
+    ],
+    "[('Pemigatinib', 0.5, 'uM')]": [
+      {
+        "plate": "plate2",
+        "sample": "smp_1594",
+        "n": 38
+      }
+    ],
+    "[('Pemigatinib', 5.0, 'uM')]": [
+      {
+        "plate": "plate3",
+        "sample": "smp_1690",
+        "n": 1112
+      }
+    ],
+    "[('Futibatinib', 0.05, 'uM')]": [
+      {
+        "plate": "plate1",
+        "sample": "smp_1559",
+        "n": 1725
+      }
+    ],
+    "[('Futibatinib', 0.5, 'uM')]": [
+      {
+        "plate": "plate2",
+        "sample": "smp_1655",
+        "n": 3161
+      }
+    ],
+    "[('Futibatinib', 5.0, 'uM')]": [
+      {
+        "plate": "plate3",
+        "sample": "smp_1751",
+        "n": 633
+      }
+    ],
+    "[('4EGI-1', 0.05, 'uM')]": [
+      {
+        "plate": "plate1",
+        "sample": "smp_1566",
+        "n": 1378
+      }
+    ],
+    "[('4EGI-1', 0.5, 'uM')]": [
+      {
+        "plate": "plate2",
+        "sample": "smp_1662",
+        "n": 3537
+      }
+    ],
+    "[('4EGI-1', 5.0, 'uM')]": [
+      {
+        "plate": "plate3",
+        "sample": "smp_1758",
+        "n": 772
+      }
+    ]
+  }
+}

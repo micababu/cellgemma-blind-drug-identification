@@ -1,0 +1,24 @@
+{
+  "name": "4EGI-1",
+  "drug": "4EGI-1",
+  "id": "CID5717952",
+  "pubchem_cid": 5717952,
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/5717952",
+  "smiles": "C1=CC=C(C(=C1)CC(=NNC2=NC(=CS2)C3=CC(=C(C=C3)Cl)Cl)C(=O)O)[N+](=O)[O-]",
+  "deposited_inchikey": "KFRKRECSIYXARE-UHFFFAOYSA-N",
+  "pubchem_inchikey": "KFRKRECSIYXARE-HYARGMPZSA-N",
+  "lookup_cid": 6911989,
+  "identity": "connectivity only, stereo unspecified in Tahoe SMILES",
+  "tahoe_targets": "EIF4E",
+  "concentration": 0.5,
+  "plate": "plate2",
+  "target": "[('4EGI-1', 0.5, 'uM')]",
+  "plates": [
+    "plate2"
+  ],
+  "samples": [
+    "smp_1662"
+  ],
+  "target_ncells": 3537,
+  "ref_ncells": 60135
+}

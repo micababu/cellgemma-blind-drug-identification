@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite this research software if you use it."
+title: "CellGemma — The Blind Drug Identification Challenge"
+type: software
+authors:
+  - family-names: Babula
+    given-names: Michał
+version: 0.1.0

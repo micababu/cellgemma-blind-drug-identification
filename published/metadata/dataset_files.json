@@ -1,0 +1,160 @@
+[
+  {
+    "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/metadata/drug_metadata.parquet",
+    "file": "data/source/drug_metadata.parquet",
+    "bytes": 40475,
+    "sha256": "7a04c7a6611e74c92253163b994ff0a47191928ee7511f1c2ca508cee0e79f28",
+    "acquired_utc": "2026-12-18T09:21:03.464518+00:00",
+    "repo": "tahoebio/Tahoe-100M",
+    "revision": "349e2a55f5538a3e73b32a06c6bdd8e9e87011e8",
+    "license": "CC0-1.0"
+  },
+  {
+    "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/metadata/sample_metadata.parquet",
+    "file": "data/source/sample_metadata.parquet",
+    "bytes": 65636,
+    "sha256": "33167f0ce28cff8357c503cda67d1c7fea200bff6918ee1de3c4f3549175b9d3",
+    "acquired_utc": "2026-12-18T09:21:03.831160+00:00",
+    "repo": "tahoebio/Tahoe-100M",
+    "revision": "349e2a55f5538a3e73b32a06c6bdd8e9e87011e8",
+    "license": "CC0-1.0"
+  },
+  {
+    "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/metadata/cell_line_metadata.parquet",
+    "file": "data/source/cell_line_metadata.parquet",
+    "bytes": 19040,
+    "sha256": "67641f5bdd3fb077978ff1fec4d0d617490674bcd42850515ae3997194c29d4d",
+    "acquired_utc": "2026-12-18T09:21:04.469178+00:00",
+    "repo": "tahoebio/Tahoe-100M",
+    "revision": "349e2a55f5538a3e73b32a06c6bdd8e9e87011e8",
+    "license": "CC0-1.0"
+  },
+  {
+    "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/metadata/obs_metadata.parquet",
+    "file": "data/source/obs_metadata.parquet",
+    "bytes": 2293981573,
+    "sha256": "e51b24f3666f5f433c59ff01dd6fa33934627091455e89d929f2c1ddc87401fe",
+    "acquired_utc": "2026-12-18T09:30:19.915719+00:00",
+    "repo": "tahoebio/Tahoe-100M",
+    "revision": "349e2a55f5538a3e73b32a06c6bdd8e9e87011e8",
+    "license": "CC0-1.0"
+  },
+  {
+    "url": "https://huggingface.co/datasets/arcinstitute/PIE_tahoe100m/resolve/0d5089a2b4f13239383f135ef8e2db2462a00808/de/CVCL_0023.parquet",
+    "file": "data/source/CVCL_0023.parquet",
+    "bytes": 482895984,
+    "sha256": "8cfa4d2430761c47e0b0088ee9645186bd7195dd9af18082432b2d298fffa967",
+    "acquired_utc": "2026-12-18T09:22:15.936092+00:00",
+    "repo": "arcinstitute/PIE_tahoe100m",
+    "revision": "0d5089a2b4f13239383f135ef8e2db2462a00808",
+    "license": "unspecified"
+  },
+  {
+    "url": "https://huggingface.co/datasets/arcinstitute/PIE_tahoe100m/resolve/0d5089a2b4f13239383f135ef8e2db2462a00808/README.md",
+    "file": "data/source/PIE.md",
+    "bytes": 10477,
+    "sha256": "cba8e5e6c02372a1eb4d2a2bbd38b3e6a2432fd06980baa5b5ddd60cadb3002b",
+    "acquired_utc": "2026-12-18T09:21:04.650771+00:00",
+    "repo": "arcinstitute/PIE_tahoe100m",
+    "revision": "0d5089a2b4f13239383f135ef8e2db2462a00808",
+    "license": "unspecified"
+  },
+  {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Bortezomib/property/Title,InChIKey,SMILES/JSON",
+    "file": "data/source/pubchem/Bortezomib-property.json",
+    "bytes": 259,
+    "sha256": "786b7fc893500bd5595403d5ce281c727ede44ea4c85dc4438a558748805a723",
+    "acquired_utc": "2026-12-18T09:22:14.003760+00:00"
+  },
+  {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Ixazomib/property/Title,InChIKey,SMILES/JSON",
+    "file": "data/source/pubchem/Ixazomib-property.json",
+    "bytes": 249,
+    "sha256": "d2a216edbf39968408075560753631ca930b0772bab125bb6c852eb8a908ed02",
+    "acquired_utc": "2026-12-18T09:22:16.398049+00:00"
+  },
+  {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Trametinib/property/Title,InChIKey,SMILES/JSON",
+    "file": "data/source/pubchem/Trametinib-property.json",
+    "bytes": 278,
+    "sha256": "5f56c27182bda565a2e7e64c8930249c776e13309503d38e77ac81a0a5f26b71",
+    "acquired_utc": "2026-12-18T09:22:18.074172+00:00"
+  },
+  {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Binimetinib/property/Title,InChIKey,SMILES/JSON",
+    "file": "data/source/pubchem/Binimetinib-property.json",
+    "bytes": 252,
+    "sha256": "4a56c6889e3341db18294eb7f0843c2eb4fd2657290aa9d9258b574b064d793b",
+    "acquired_utc": "2026-12-18T09:22:19.265938+00:00"
+  },
+  {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Dabrafenib/property/Title,InChIKey,SMILES/JSON",
+    "file": "data/source/pubchem/Dabrafenib-property.json",
+    "bytes": 275,
+    "sha256": "b0cae45c42c57369a640d210dc65f9cf502d61ff84e7d184a0e7f1607acd3230",
+    "acquired_utc": "2026-12-18T09:22:21.058949+00:00"
+  },
+  {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Encorafenib/property/Title,InChIKey,SMILES/JSON",
+    "file": "data/source/pubchem/Encorafenib-property.json",
+    "bytes": 279,
+    "sha256": "a7737f3582c246ea6ee6578c3473d9a757192d366cf261eab5d1999ab1161744",
+    "acquired_utc": "2026-12-18T09:22:22.415884+00:00"
+  },
+  {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Capivasertib/property/Title,InChIKey,SMILES/JSON",
+    "file": "data/source/pubchem/Capivasertib-property.json",
+    "bytes": 263,
+    "sha256": "5ef1d4b47633518e84b4d393d44e0765bfb4352ff18fd442fb4e4bf737bb26d0",
+    "acquired_utc": "2026-12-18T09:22:23.983422+00:00"
+  },
+  {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Ipatasertib/property/Title,InChIKey,SMILES/JSON",
+    "file": "data/source/pubchem/Ipatasertib-property.json",
+    "bytes": 275,
+    "sha256": "eee0c15740c54f07f022c5b2ebb4386d34501c00ddaf026f56efe14573de1732",
+    "acquired_utc": "2026-12-18T09:22:25.137280+00:00"
+  },
+  {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/AZD-8055/property/Title,InChIKey,SMILES/JSON",
+    "file": "data/source/pubchem/AZD-8055-property.json",
+    "bytes": 265,
+    "sha256": "f63ded7d44f4471bb68ddcec89053aa858fabeb1efcb71ec628a7a690ecfe068",
+    "acquired_utc": "2026-12-18T09:22:26.690833+00:00"
+  },
+  {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Sapanisertib/property/Title,InChIKey,SMILES/JSON",
+    "file": "data/source/pubchem/Sapanisertib-property.json",
+    "bytes": 250,
+    "sha256": "ebc123b3a2ae82848374bf8513d8a0078916930d6e57d496f145cf741e33953e",
+    "acquired_utc": "2026-12-18T09:22:28.047257+00:00"
+  },
+  {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Pemigatinib/property/Title,InChIKey,SMILES/JSON",
+    "file": "data/source/pubchem/Pemigatinib-property.json",
+    "bytes": 263,
+    "sha256": "7fce803745f015ac1ea353f125008305b217a008cf92c409a9ad7ea07e6345e2",
+    "acquired_utc": "2026-12-18T09:22:29.192289+00:00"
+  },
+  {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Futibatinib/property/Title,InChIKey,SMILES/JSON",
+    "file": "data/source/pubchem/Futibatinib-property.json",
+    "bytes": 265,
+    "sha256": "21baf74341fe4a25af5a101e42aa56cd33b5ff0cfbde88a11cd53fb65bc47826",
+    "acquired_utc": "2026-12-18T09:22:30.809322+00:00"
+  },
+  {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/4EGI-1/property/Title,InChIKey,SMILES/JSON",
+    "file": "data/source/pubchem/4EGI-1-property.json",
+    "bytes": 267,
+    "sha256": "4e701b445aa707576e1e8a4096e9bb4bf58652a245ffddde1cc4a4eefcd25f6e",
+    "acquired_utc": "2026-12-18T09:22:32.215659+00:00"
+  },
+  {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5717952/property/Title,InChIKey,SMILES/JSON",
+    "file": "data/source/pubchem/5717952-property.json",
+    "bytes": 359,
+    "sha256": "a90cf6541311193c84f0e798d2ee61d062fc5523e07655ee5475a19a1b0c862d",
+    "acquired_utc": "2026-12-18T09:22:54.352867+00:00"
+  }
+]

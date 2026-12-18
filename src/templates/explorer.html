@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>CellGemma / The blind drug challenge</title>
+<style>
+:root{--ink:#122f2d;--green:#006d5f;--muted:#45615c;--paper:#f5f0e8;--rust:#a43516;--orange:#d4461b;--rule:#bec9c0;--faint:#e4e6dc;--white:#fffcf6;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+main,header,footer{width:min(1210px,91vw);margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:27px 0 21px;border-bottom:1px solid var(--ink)}
+nav{display:flex;gap:24px;font-size:15px;flex-wrap:wrap}
+.logo{font-size:23px;letter-spacing:-.05em;color:var(--green);font-weight:750}
+.logo span{font-size:17px;font-weight:450;letter-spacing:-.01em;color:var(--ink);padding-left:22px;margin-left:19px;border-left:1px solid var(--rule)}
+a{color:var(--green);text-underline-offset:3px}
+nav a,.logo{text-decoration:none}
+a:hover{text-decoration:underline}
+section{padding:46px 0;border-bottom:1px solid var(--rule);scroll-margin-top:10px}
+h1,h2,h3,p{margin:0 0 16px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.028em;text-wrap:balance}
+h1{font-size:clamp(43px,4.95vw,74px);margin:18px 0 26px}
+h2{font-size:clamp(31px,3vw,44px)}
+h3{font-size:clamp(23px,2.1vw,30px);margin-top:8px}
+p{max-width:72ch;text-wrap:pretty}
+.lead{font:400 21px/1.48 var(--serif);color:var(--muted)}
+.kicker{font-size:12px;font-weight:730;text-transform:uppercase;letter-spacing:.13em;color:var(--green);margin-bottom:13px}
+.small,small,figcaption{font-size:14px;line-height:1.48;color:var(--muted)}
+.note{border-left:3px solid var(--orange);padding-left:15px;color:var(--muted);margin:20px 0 0;font-size:15px}
+.split{display:grid;grid-template-columns: .86fr 1.14fr;gap:clamp(30px,5.5vw,85px);align-items:start}
+.split>*{min-width:0}
+#hero{padding-top:55px}
+#hero .split{align-items:center}
+#hero h3{margin:0}
+#summary p{margin-bottom:20px}
+.by{color:var(--muted);font-size:14px;margin:0}
+button,input,select{font:inherit;color:inherit;background:transparent;border:0;border-radius:0;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-offset:3px;z-index:3}
+input,select{border-bottom:1px solid var(--ink);font-size:17px;padding:8px 16px 8px 0;max-width:100%}
+input{cursor:text}
+label{display:flex;flex-direction:column;align-items:stretch;gap:3px;color:var(--muted);font-size:14px;min-width:0}
+select,input{color:var(--ink)}
+.switch{display:inline-flex;flex-wrap:wrap;gap:3px;margin:5px 0 8px}
+.switch button,#prev,#next{padding:6px 12px;color:var(--green);font-size:15px;font-weight:600;border-bottom:2px solid transparent}
+.switch button[aria-pressed=true]{border-bottom-color:var(--green);background:var(--faint)}
+button:hover{background:#e8e7db}
+button:disabled{opacity:.42;cursor:default}
+.pop{font-size:15px;display:grid;grid-template-columns:108px 1fr 54px;width:100%;align-items:center;gap:12px;min-height:32px;text-align:left;padding:4px 0}
+.pop:nth-child(odd){border-top:1px solid var(--rule)}
+.pop span:last-child{text-align:right}
+.pop[aria-pressed=true]{color:var(--green);font-weight:700}
+.track{position:relative;background:var(--faint);height:9px}
+.track i{position:absolute;height:100%;left:0;top:0;background:var(--green)}
+.pop[aria-pressed=true] i{background:var(--orange)}
+#population{margin-top:4px}
+#panelNote,#readout{min-height:45px;margin:12px 0 0}
+.stat{font:clamp(48px,6.6vw,92px)/1 var(--serif);color:var(--green);letter-spacing:-.04em;margin:24px 0 12px}
+dl{margin:0}
+dl>div{display:grid;grid-template-columns:40% 1fr;border-top:1px solid var(--rule);padding:11px 0;gap:12px}
+dt{color:var(--muted)}
+dd{margin:0;overflow-wrap:anywhere}
+code,pre{font:13px/1.55 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{margin:10px 0 0;max-height:300px;overflow:auto;white-space:pre-wrap;background:var(--white);padding:16px}
+details{margin-top:12px;border-top:1px solid var(--rule);padding-top:12px}
+summary{cursor:pointer;color:var(--green);font-weight:600}
+.controls{margin:10px 0 24px;display:flex;gap:21px;align-items:end;flex-wrap:wrap}
+.controls label{flex:1}
+.controls label:first-child{flex:1.75}
+h2+div.controls{margin-top:25px}
+.table{max-width:100%;overflow-x:auto;margin:15px 0}
+table{width:100%;font-size:15px;line-height:1.38;border-collapse:collapse;white-space:nowrap}
+th,td{text-align:right;padding:10px 9px;border-bottom:1px solid var(--rule)}
+th{font-size:13px;color:var(--muted);font-weight:600;border-bottom-color:var(--ink)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+tr.active{background:#e2ebe2;color:var(--green)}
+td button{color:var(--green);padding:0;text-decoration:underline;text-underline-offset:3px}
+.pos{color:var(--green);font-weight:600}
+.neg{color:var(--rust);font-weight:600}
+.matrix{display:grid;grid-template-columns:108px repeat(12,minmax(0,1fr));gap:2px;align-items:center;font-size:13px;margin:5px 0 12px}
+.matrow,.matcol{text-align:right;padding:0 5px 0 0}
+.matcol{text-align:center;padding:0;font-size:12px}
+.square{position:relative;display:grid;align-items:center;width:100%;aspect-ratio:1;justify-items:center;min-width:0;padding:0;line-height:1;font-size:17px}
+.square.selected{outline:2px solid var(--orange);outline-offset:1px;z-index:2}
+.square.true:before{content:'';position:absolute;inset:2px;border:1px solid currentColor}
+.square:hover{outline:2px solid var(--ink);outline-offset:1px;z-index:3}
+.square.edge{box-shadow:2px 0 var(--ink)}
+.square.below:after{content:'';position:absolute;bottom:-2px;left:0;width:100%;height:2px;background:var(--ink)}
+.ramp{display:inline-block;width:90px;height:9px;background:linear-gradient(to right,#a43516,#fffcf6,#006d5f);margin:0 8px}
+.legend{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
+#readout{color:var(--green)}
+footer{padding:28px 0 44px}
+#stageControls{border-bottom:1px solid var(--rule);padding:8px 0}
+#geneRows td{font-variant-numeric:tabular-nums}
+#runinfo{min-width:0}
+#method p{font-size:15px;color:var(--muted)}
+#refs p{overflow-wrap:anywhere}
+@media(max-width:900px){.split{grid-template-columns:1fr;gap:28px}#hero{padding-top:30px}section{padding:34px 0}main,header,footer{width:min(94vw,670px)}#hero h1{max-width:15ch}nav{gap:15px}.lead{font-size:19px}.matrix{max-width:585px}h1{margin-top:10px}.stat{font-size:54px}.logo span{margin-left:10px;padding-left:14px}}
+@media(max-width:550px){body{font-size:15px}main,header,footer{width:91vw}header{padding:20px 0 14px;gap:12px}nav{gap:8px 15px;font-size:14px}.pop{grid-template-columns:104px 1fr 47px;min-height:35px;font-size:14px;gap:8px}.controls{gap:14px}.controls label:first-child{flex-basis:100%}.controls select{font-size:16px}dl>div{grid-template-columns:37% 1fr;gap:8px}.matrix{grid-template-columns:80px repeat(12,minmax(0,1fr));gap:1px;font-size:11px}.square{font-size:13px}.matcol{font-size:10px}.matrow{padding-right:2px}.square.edge{box-shadow:1px 0 var(--ink)}.square.below:after{height:1px;bottom:-1px}.small,small,figcaption{font-size:13px}.switch button{padding:7px 10px}.table{font-size:13px}.lead{font-size:18px}.legend{gap:3px}.ramp{width:65px}table{font-size:14px}}
+</style></head>
+<body>
+<header><a class="logo" href="#hero">MOSAIC<span>CellGemma</span></a><nav id="nav" aria-label="Report"></nav></header>
+<main>
+<div id="stageControls" class="row" hidden><span>Analysis cutoff</span><div id="stages" class="switch"></div></div>
+<section id="hero"><div class="split"><div id="summary"></div><div id="exhibit"><div id="treatments"></div></div></div></section>
+<section id="matches" hidden><div class="split"><div><div class="kicker">Drug identification</div><h2 id="detail"></h2><div id="rank"></div></div><div><h3>All 12 candidates</h3><div id="candidates" class="table"></div></div></div></section>
+<section id="condition"><div id="populationSlot"></div><div class="split"><div><div class="kicker">Experimental conditions</div><h2>Compound and dose</h2><label>Choose a drug<select id="compound"></select></label><p class="note" id="caveat"></p></div><div id="identity"></div></div></section>
+<section id="inputs"><div class="kicker">Prediction inputs</div><h2 id="inputHeading">What CellGemma receives</h2>
+<div class="split"><div><div class="controls"><label>Drug<select id="drug"></select></label><label>Source<select id="source"></select></label><label>Seed<select id="seed"></select></label></div><div id="sourceinfo"></div></div><div id="budget"></div></div>
+<details id="prompt"><summary>Inspect the exact model prompt</summary><pre></pre></details>
+</section>
+<section id="genePanel" hidden><div class="kicker">Expression changes</div><h2 id="geneHeading"></h2>
+<p>CellGemma predicts a difference in log1p expression. PIE reports log2 fold changes. The rank comparison uses all shared genes. The numbers on the two scales have different meanings.</p>
+<div class="controls"><label>Find a gene<input type="search" id="gene" placeholder="Gene symbol"></label><label>Sort by<select id="sort"><option value="name">Gene symbol</option><option value="m">Largest measured change</option><option value="p">Largest predicted change</option></select></label></div>
+<div class="table"><table><thead><tr><th>Gene</th><th>Predicted</th><th>Measured</th><th>Eligible run range</th></tr></thead><tbody id="geneRows"></tbody></table></div>
+<div class="row"><small id="range"></small><div><button id="prev">Previous</button><button id="next">Next</button></div></div>
+<small>Ranges span individual eligible samples before aggregation. They describe technical variability. A dash indicates missing data.</small></section>
+<section id="inspection" hidden><div class="kicker">Individual predictions</div><h2 id="runTitle"></h2><div id="six" class="table"></div>
+<div class="split"><div><label>Inspect a generation<select id="run"></select></label><p class="note">Statistics above follow the selected checkpoint. The saved output shows the full decoded gene list, including any continuation. Special tokens are hidden.</p></div><div id="runinfo"></div></div></section>
+<section id="classes" hidden><div class="kicker">Within-class comparison</div><h2>Can the model separate related drugs?</h2><p>The correct assignment sums the two same-drug correlations. The alternative exchanges their labels. A positive margin favors the correct assignment.</p><div id="pairs" class="table"></div><p id="within"></p></section>
+<section id="costs" hidden><div class="kicker">Computational performance</div><h2>What changed after 8,192 tokens?</h2><div class="split"><div id="costTable" class="table"></div><div id="recovery"></div></div></section>
+<section id="qualityPanel" hidden><div class="row"><h2>Quality control</h2><label>Show runs<select id="quality"><option value="fail">Excluded</option><option value="ok">Passed</option><option value="all">All</option></select></label></div><div id="exclusions" class="table"></div></section>
+<section id="method"><div class="split"><div><div class="kicker">Research design</div><h2>How the test works</h2><div id="methodBody"></div></div><div id="refs"></div></div></section>
+</main><footer><strong>MOSAIC</strong><small>Independent exploratory study by Michał Babula</small></footer>
+<script id="data" type="application/json"><!--PAYLOAD--></script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('data').textContent), R=data.results;
+const $=id=>document.getElementById(id), E=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const html=(id,str)=>$(id).innerHTML=str, txt=(id,str)=>$(id).textContent=str;
+const fmt=(n,dp=0)=>n==null?'—':Number(n).toLocaleString('en-US',{maximumFractionDigits:dp,minimumFractionDigits:dp});
+const secs=x=>x==null?'—':x<120?fmt(x,1)+' s':x<3600?fmt(x/60,1)+' min':fmt(x/3600,2)+' h';
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const dl=entries=>'<dl>'+entries.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>';
+const options=(id,names)=>html(id,names.map((n,i)=>'<option value="'+i+'">'+E(n)+'</option>').join(''));
+const href=(url,s)=>'<a target="_blank" rel="noopener noreferrer" href="'+E(url)+'">'+E(s)+'</a>';
+const labs=data.panel.map(a=>a.name), n=data.jobs.map(j=>j.input_tokens), dose=String(data.conditions.concentration_um);
+let chosen=0, selectedDose=dose,stage=0,col=0,page=0,runIx=0;
+const current=()=>R.stages[stage],drug=()=>labs[chosen],selected=()=>data.panel[chosen],cut=()=>fmt(current().cutoff);
+const full=data.jobs.filter(j=>j.max_new_tokens===12000).length;
+const byline='<p class="by">Michał Babula &nbsp; / &nbsp; Independent study</p>';
+function basics(){
+ const links=R?[['hero','Results'],['matches','Ranking'],['genePanel','Genes'],['inspection','Runs'],['classes','Pairs'],['costs','Cost'],['method','Methods']]:[['hero','Study design'],['condition','Compounds'],['inputs','Prompts'],['method','Methods']];
+ html('nav',links.map(([id,text])=>'<a href="#'+id+'">'+text+'</a>').join(''));
+ if(!R){
+ html('summary','<div class="kicker">Study design &nbsp; / &nbsp; A549 cells</div><h1>Which drug caused each response?</h1><p class="lead">Can CellGemma’s predictions distinguish 12 anonymous gene-expression profiles, even when two drugs share a target class?</p><p>The study pairs 12 compounds across six inhibitor classes. It calls for six predictions per drug on one Mac Studio. Separate software ranks the measured profiles.</p>'+byline+'<p class="note">This preview shows experimental metadata and verified inputs. It contains no model results.</p>');
+ }else{
+ $('populationSlot').appendChild($('treatments'));
+ $('populationSlot').style.marginBottom='48px';
+ for(const id of ['stageControls','matches','genePanel','inspection','classes','costs','qualityPanel'])$(id).hidden=false;
+ }
+ html('treatments','<h3>Treated cells per drug</h3><div class="row"><div id="doses" class="switch"></div><small id="doseNote"></small></div><div id="population"></div><p class="small" id="panelNote"></p>');
+ html('doses',Object.keys(data.conditions.eligible).sort((a,b)=>a-b).map(k=>'<button data-dose="'+E(k)+'">'+Number(k)+' µM</button>').join(''));
+ document.querySelectorAll('[data-dose]').forEach(b=>b.onclick=()=>{selectedDose=b.dataset.dose;pop();});
+ options('compound',labs);options('drug',labs);options('source',data.sources.map(a=>'P'+a.index));
+ html('seed','<option>101</option><option>202</option>');
+ for(const id of ['drug','compound'])$(id).onchange=e=>pick(Number(e.target.value));
+ for(const id of ['source','seed'])$(id).onchange=inputs;
+ const config=data.config,sets=data.datasets;
+ html('methodBody','<p>Each of the 12 candidate signatures comes from the same cell line, A549 (CVCL_0023), at '+dose+' µM. Separate software assigns anonymous IDs to the measured profiles. CellGemma receives only a drug description, a starting profile from vehicle controls and a shared mean prediction. The Tahoe decoder reconstructs total changes. The starting profiles link to plate 12 control cells and two share a sample.</p><p>Only natural stops at or before each cutoff can qualify. Reconstruction drops unknown entries and genes with conflicting signs. It keeps the first occurrence of each signed gene and requires a nonempty list and finite expression values.</p><p>Within each starting profile, the analysis averages the usable samples. All three profiles must contribute, with equal weight. The analysis ranks the 12 measured profiles independently for each predicted drug using Spearman correlation. Ties within 10⁻¹² and missing rows count as unmatched.</p><p>The chance comparison permutes all 12 labels over a fixed set of first choices. It assumes exchangeable labels under the null. The panel is small and deliberately paired. Neither additional seeds nor source profiles create independent drugs.</p><h3>Interpretation</h3><p>CellGemma trained on Tahoe data. Exact overlap with this panel remains unresolved. The experiment measures retrospective matching in one cell line. It cannot establish clinical efficacy or prospective discovery.</p>');
+ html('refs','<h3>Model and execution</h3>'+dl([['Checkpoint',href('https://huggingface.co/google/cellgemma-e4b/tree/'+config.revision,'Google CellGemma E4B')+'<br><code>'+config.revision+'</code>'],['Runtime','PyTorch '+config.torch+' on MPS, BF16'],['Sampling','Temperature 0.7, top-k 64, top-p 0.95'],['Repetitions','3 starting profiles × 2 seeds'],['Pilot',E(data.pilot)+' twice, excluded'],['Execution order','Randomized with seed '+config.order_seed]])+'<h3 style="margin-top:28px">Sources</h3><p>'+[
+ ['https://huggingface.co/datasets/tahoebio/Tahoe-100M/tree/'+sets['Tahoe-100M'],'Tahoe-100M metadata'],
+ ['https://huggingface.co/datasets/arcinstitute/PIE_tahoe100m/tree/'+sets.PIE_tahoe100m,'Arc Institute PIE differential expression'],
+ ['https://gemma.ai/models/cellgemma/inference/','Google inference guide'],
+ ['https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf','CellGemma technical report'],
+ ['https://huggingface.co/google/cellgemma-e4b/discussions/1','Public discussion of training splits']].map(([u,s])=>href(u,s)).join('<br>')+'</p><details><summary>Integrity records</summary><p>Study plan SHA-256<br><code>'+data.plan+'</code></p>'+(R?'<p>Analysis SHA-256<br><code>'+R.seal+'</code></p>':'')+'</details>');
+}
+function pop(){
+ const records=labs.map(x=>data.conditions.by_name[x][selectedDose]);
+ const max=Math.max(...records.map(a=>a.target_ncells));
+ document.querySelectorAll('[data-dose]').forEach(b=>b.setAttribute('aria-pressed',String(selectedDose===b.dataset.dose)));
+ txt('doseNote',dose===selectedDose?'Study dose':'Metadata only');
+ html('population',records.map((a,i)=>'<button class="pop" aria-pressed="'+(i===chosen)+'"><span>'+labs[i]+'</span><span class="track"><i style="width:'+(100*a.target_ncells/max)+'%"></i></span><span>'+fmt(a.target_ncells)+'</span></button>').join(''));
+ $('population').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>pick(i));
+ const a=records[chosen];
+ txt('panelNote',drug()+' at '+Number(selectedDose)+' µM has '+fmt(a.target_ncells)+' treated '+(a.target_ncells===1?'cell':'cells')+' and '+fmt(a.ref_ncells)+' reference cells. Bars start at zero and scale to the largest count at this dose.');
+ const d=selected();
+ html('identity','<h3>'+E(d.name)+' at '+Number(selectedDose)+' µM</h3>'+dl([['Class',E(d.group)+' inhibitor'],['Mechanism',href(d.target_reference,d.mechanism)],['Chemical record',href(d.pubchem_url,'PubChem '+d.id)],['Structure check',E(d.identity)],['Cells by plate',data.counts.treatment_samples[a.target].map(q=>q.plate+' / '+q.sample+' / '+fmt(q.n)).join('<br>')],['Treated / reference',fmt(a.target_ncells)+' / '+fmt(a.ref_ncells)]])+'<details><summary>Deposited SMILES and InChIKey</summary><p><code>'+E(d.smiles)+'<br>'+E(d.deposited_inchikey)+'</code></p></details>');
+ txt('caveat','The middle of three shared doses is '+dose+' µM. Changing this display leaves all model inputs fixed. At the study dose, Encorafenib has only one treated cell. The two MEK inhibitors include a second plate, which may affect comparisons. The '+fmt(data.counts.total_controls)+' DMSO control cells come from '+Object.keys(data.counts.controls_by_plate).length+' plates.');
+}
+function inputs(){
+ const p=data.sources[+$('source').value], seed=+$('seed').value;
+ const j=data.jobs.find(j=>j.drug===drug()&&j.seed===seed&&j.source===p.index);
+ txt('inputHeading',drug()+' at '+dose+' µM');
+ html('sourceinfo',dl([['Source profile','<code>'+E(p.cell_id)+'</code>'],['Cell line',p.cell_line+' / '+p.cell_line_id],['Vehicle sample',p.obs.plate+' / '+p.obs.sample],['Positive genes',fmt(p.expressed_genes)+' of '+fmt(p.genes)],['Run order',j.order+' of 72']]));
+ html('budget','<h3>'+full+' of 72 inputs fit the full budget</h3><p>Inputs range from '+fmt(Math.min(...n))+' to '+fmt(Math.max(...n))+' tokens. This run uses the following allocation.</p>'+dl([['Input tokens',fmt(j.input_tokens)],['New tokens allowed',fmt(j.max_new_tokens)],['Unused capacity',fmt(data.config.context-j.input_tokens-j.max_new_tokens)+' tokens'],['Context limit',fmt(data.config.context)+' tokens']])+'<small>Each trajectory stops naturally or at the cap. The 8,192-token checkpoint records progress without restarting generation.</small>');
+ $('prompt').querySelector('pre').textContent=data.prompts[j.prompt_hash];
+}
+function pick(i,j=i){chosen=i;col=j;page=0;runIx=0;$('compound').value=i;$('drug').value=i;pop();inputs();if(R)results();}
+/* REVEALED */
+const cache=new Map();
+function unpack(raw){
+ if(!raw)return null;
+ if(!cache.has(raw)){
+  const s=atob(raw), b=Uint8Array.from(s,c=>c.charCodeAt(0));
+  const arr=new Float64Array(b.buffer);
+  if(arr.length!==R.genes.length||!arr.every(Number.isFinite))throw Error('Invalid vector');
+  cache.set(raw,arr);
+ }
+ return cache.get(raw);
+}
+const callList=()=>current().jobs.filter(j=>j.drug===drug()).sort((a,b)=>a.source-b.source||a.seed-b.seed);
+function rho(v){return v==null?'—':fmt(v,5);}
+function tint(v,peak){
+ if(v==null)return 'var(--faint)';
+ const c=v<0?[164,53,22]:[0,109,95];
+ return 'rgb('+[255,252,246].map((n,i)=>Math.round(n+(c[i]-n)*Math.abs(v)/peak)).join(',')+')';
+}
+function readout(i,j){
+ const v=current().matrix[i][j];
+ txt('readout',labs[i]+' prediction against measured '+labs[j]+'  /  '+(v==null?'Unscorable':'ρ = '+rho(v)));
+}
+function heat(){
+ const r=current(),p=r.permutation;
+ const calls=r.rows.map(x=>x.choice).filter(Boolean);
+ const common=new Set(calls).size===1?'<p>All '+calls.length+' scorable predictions ranked '+E(calls[0])+' first. Each row could select the same measured profile.</p>':'';
+ html('stages',R.stages.map((s,i)=>'<button data-cut="'+i+'" aria-pressed="'+(i===stage)+'">'+fmt(s.cutoff)+' tokens</button>').join(''));
+ document.querySelectorAll('[data-cut]').forEach(b=>b.onclick=()=>{stage=+b.dataset.cut;page=0;results()});
+ html('summary','<div class="kicker">'+(stage?'Extended analysis':'Primary analysis')+' &nbsp; / &nbsp; '+cut()+' tokens</div><h1>Which drug caused each response?</h1><div class="stat">'+r.correct+' of 12</div><p class="lead">Correct drug matches in A549 cells at '+dose+' µM</p>'+common+'<p>The best match belonged to the correct class for '+r.correct_class+' of 12 drugs. There were '+r.unscorable+' unscorable rows and '+r.ambiguous+' ties. The shared baseline matched '+r.baseline+' of 12.</p><p>Random labels averaged '+fmt(p.expected,2)+' correct matches. The exact upper-tail probability was '+p.p.toPrecision(4)+'.</p>'+byline+'<p class="note">This retrospective test uses one cell line. CellGemma’s training data may overlap with these conditions.</p>');
+ const peak=Math.max(...r.matrix.flat().map(n=>Math.abs(n)))||1;
+ let cells='<span class="matrow">Prediction</span>'+labs.map((d,i)=>'<span class="matcol" title="'+d+'">'+(i+1)+'</span>').join('');
+ r.matrix.forEach((row,i)=>{
+  cells+='<span class="matrow">'+(i+1)+' '+labs[i]+'</span>';
+  row.forEach((v,j)=>{
+   const best=r.rows[i].choice===labs[j];
+   const state=[i===j?'true':'',chosen===i&&col===j?'selected':'',j%2&&j<11?'edge':'',i%2&&i<11?'below':''].join(' ');
+   const color=v!=null&&Math.abs(v)/peak>.69?'#fff':'var(--ink)';
+   cells+='<button class="square '+state+'" data-i="'+i+'" data-j="'+j+'" style="background:'+tint(v,peak)+';color:'+color+'" aria-label="'+labs[i]+' vs '+labs[j]+', '+rho(v)+(best?', best match':'')+'">'+(v==null?'–':best?'●':'')+'</button>';
+  });
+ });
+ html('exhibit','<h3>Measured drug by row number</h3><div class="matrix">'+cells+'</div><div class="small legend"><span>Spearman ρ &nbsp; −'+peak.toPrecision(3)+'<span class="ramp"></span>+'+peak.toPrecision(3)+'</span><span>'+fmt(R.genes.length)+' genes</span></div><p id="readout" aria-live="polite"></p><small>The diagonal marks the same drug. A dot marks the unique best match. Select a cell to inspect the prediction or use the drug selector below.</small>');
+ readout(chosen,col);
+ document.querySelectorAll('.square').forEach(b=>{
+  const i=+b.dataset.i,j=+b.dataset.j;
+  b.onmouseenter=b.onfocus=()=>readout(i,j);
+  b.onmouseleave=b.onblur=()=>readout(chosen,col);
+  b.onclick=()=>{pick(i,j);document.querySelector('.square.selected').focus({preventScroll:true});};
+ });
+}
+function ranking(){
+ const r=current(),row=r.rows[chosen],values=r.matrix[chosen];
+ txt('detail',drug()+' at '+cut()+' tokens');
+ const outcome={correct:'Correct match',incorrect:'Incorrect match',unscorable:'Unscorable',ambiguous:'Tied for first'}[row.status];
+ html('rank',dl([['Outcome',outcome],['First choice',row.choice||'—'],['True rank',row.rank==null?'—':row.rank+' of 12'],['True similarity',rho(row.similarity)],['Best competitor',row.competitor?row.competitor+' ('+rho(row.competing_similarity)+')':'—'],['First–second gap',rho(row.margin)],['Usable runs by profile',row.contributions.map((n,i)=>'P'+i+' = '+n).join(', ')]])+'<p class="small" style="margin-top:16px">Ranks use all 12 candidates. A tie for first makes no call. A missing source profile prevents aggregation.</p>');
+ const ordered=labs.map((x,i)=>i).sort((a,b)=>values[b]-values[a]);
+ html('candidates',table(['Measured response','Correlation','Identity'],ordered.map(i=>[labs[i],rho(values[i]),i===chosen?'True drug':i=== (chosen^1)?'Class partner':''])));
+ $('candidates').querySelectorAll('tbody tr')[ordered.indexOf(col)].classList.add('active');
+}
+function geneRows(){
+ const r=current(), y=unpack(R.measured[chosen]),x=unpack(r.predicted[chosen]);
+ const draws=callList().filter(j=>j.eligible).map(j=>unpack(R.calls[j.job_id].change));
+ const q=$('gene').value.trim().toUpperCase(),s=$('sort').value;
+ const ids=R.genes.map((g,i)=>i).filter(i=>R.genes[i].includes(q));
+ const vector=s==='m'?y:s==='p'?x:null;
+ ids.sort((i,j)=>(vector?Math.abs(vector[j])-Math.abs(vector[i]):0)||R.genes[i].localeCompare(R.genes[j]));
+ const start=page*12,end=Math.min(ids.length,start+12);
+ txt('geneHeading',drug()+' across '+fmt(R.genes.length)+' genes');
+ const expr=v=>v==null?'—':v===0?'0':v.toPrecision(5);
+ html('geneRows',ids.slice(start,end).map(i=>{
+  const v=draws.map(a=>a[i]);
+  return '<tr><td>'+E(R.genes[i])+'</td><td>'+expr(x?.[i])+'</td><td>'+expr(y?.[i])+'</td><td>'+(v.length?expr(Math.min(...v))+' to '+expr(Math.max(...v)):'—')+'</td></tr>';
+ }).join(''));
+ txt('range',ids.length?fmt(start+1)+'–'+fmt(end)+' of '+fmt(ids.length)+' genes':'No genes match this search.');
+ $('prev').disabled=!start;$('next').disabled=end>=ids.length;
+}
+const reason=j=>j.eligible?'Passed':String(j.exclusion||j.reason||'Unavailable').replaceAll('_',' ');
+function runInfo(){
+ const j=callList()[runIx],v=R.calls[j.job_id];
+ html('runinfo',dl([['At '+cut()+' tokens',E(reason(j))],['Final termination',E(j.termination.replaceAll('_',' '))],['Total generated',fmt(j.tokens)],['Elapsed',secs(j.seconds)],['Time to first token',secs(j.ttft)],['Tokens per second',fmt(j.tps,2)],['Duplicates',j.raw_sha256?fmt(j.duplicates):'—'],['Conflicting genes',j.raw_sha256?fmt(j.contradictions):'—']])+'<details><summary>Inspect the full decoded gene list</summary><pre></pre></details>');
+ $('runinfo').querySelector('pre').textContent=v?.text||'No generated text available.';
+}
+function inspectRuns(){
+ const calls=callList();
+ txt('runTitle',drug()+' at '+cut()+' tokens');
+ html('six',table(['Profile','Seed','Input tokens','Output at cutoff','Time','Quality check','True ρ','First choice'],calls.map(j=>['P'+j.source,j.seed,fmt(j.input_tokens),fmt(j.analyzed_tokens),secs(j.analyzed_seconds),E(reason(j)),rho(j.similarity),j.choice||'—'])));
+ options('run',calls.map(j=>'P'+j.source+' / seed '+j.seed));$('run').value=runIx;runInfo();
+}
+function compare(){
+ const r=current(),p=r.pairs;
+ html('pairs',table(['Pair','Correct','Swapped','Margin','Favored'],p.map(q=>[q.a+' / '+q.b,rho(q.correct_score),rho(q.swapped_score),rho(q.margin),'<span class="'+(q.status==='correct'?'pos':q.status==='swapped'?'neg':'')+'">'+q.status+'</span>'])));
+ txt('within',p.filter(q=>q.status==='correct').length+' of 6 pairs favored the true assignment. Separately, across 64 within-pair label swaps, the exact upper-tail probability for the observed count of correct first choices was '+r.within_class.p.toPrecision(4)+'.');
+ const d=R.diff,all=R.stages[1].jobs.filter(j=>j.raw_sha256);
+ const speed=all.map(j=>j.tps).sort((a,b)=>a-b),mid=Math.floor(speed.length/2);
+ const median=speed.length?(speed[mid]+speed[Math.floor((speed.length-1)/2)])/2:null;
+ const peak=all.length?Math.max(...all.map(j=>j.peak_driver))/2**30:null;
+ const elapsed=all.length?(Math.max(...all.map(j=>Date.parse(j.finished)))-Math.min(...all.map(j=>Date.parse(j.started))))/1000:null;
+ const rows=[['Natural stops',a=>a.qc.completed+' / 72'],['Usable runs',a=>a.qc.passed+' / 72'],['Correct matches',a=>a.correct+' / 12'],['Correct class',a=>a.correct_class+' / 12'],['Unscorable drugs',a=>a.unscorable],['Generated tokens',a=>fmt(a.qc.tokens)],['Generation time',a=>secs(a.qc.seconds)],['Time per usable drug',a=>secs(a.seconds_per_usable_drug)]];
+ html('costTable',table(['Measure','8,192','12,000'],rows.map(([title,get])=>[title,...R.stages.map(get)])));
+ html('recovery','<h3>'+d.recovered+' extra usable prediction'+(d.recovered===1?'':'s')+'</h3><p>Of '+d.continued+' runs that continued, '+d.additional_completed+' reached a natural stop. The extension used '+fmt(d.additional_tokens)+' more tokens and '+secs(d.additional_seconds)+' of additional time.</p>'+dl([['Median speed',fmt(median,2)+' tokens/s'],['Peak sampled driver memory',fmt(peak,2)+' GiB'],['Elapsed run window',secs(elapsed)],['Time per recovery',d.minutes_per_recovered==null?'—':secs(d.minutes_per_recovered*60)]])+'<small>Speed includes prompt processing. The elapsed window spans recorded panel calls and excludes pilots. Sampling may miss memory peaks.</small>');
+}
+function quality(){
+ const rows=current().jobs.filter(j=>$('quality').value==='all'||j.eligible===($('quality').value==='ok'));
+ html('exclusions',rows.length?table(['Drug','Profile','Seed','Status at '+cut(),'Full output tokens','Duplicates','Conflicting genes'],rows.map(j=>['<button data-run="'+E(j.job_id)+'">'+E(j.drug)+'</button>','P'+j.source,j.seed,E(reason(j)),fmt(j.tokens),j.raw_sha256?fmt(j.duplicates):'—',j.raw_sha256?fmt(j.contradictions):'—'])):'<p>No runs meet this filter.</p>');
+ document.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>{
+  const j=rows.find(k=>k.job_id===b.dataset.run);
+  pick(labs.indexOf(j.drug));runIx=callList().findIndex(a=>a.job_id===j.job_id);inspectRuns();$('inspection').scrollIntoView();
+ });
+}
+function results(){heat();ranking();geneRows();inspectRuns();compare();quality();}
+$('gene').oninput=$('sort').onchange=()=>{page=0;geneRows()};
+$('prev').onclick=()=>{page--;geneRows()};$('next').onclick=()=>{page++;geneRows()};
+$('quality').onchange=quality;
+$('run').onchange=()=>{runIx=+$('run').value;runInfo()};
+basics();pick(R?Math.max(0,current().rows.findIndex(x=>x.choice)):0);
+</script></body></html>

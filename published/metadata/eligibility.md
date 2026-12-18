@@ -1,0 +1,7 @@
+# A549 dose rule before accessing response values
+
+Using the pinned Tahoe sample and drug metadata and the A549 PIE target identifiers and cell counts only, require every panel compound at the same positive concentration in µM and an unambiguous single treatment plate shared by all compounds. If exactly three dose levels qualify, take the middle one. Otherwise take 0.05 µM on plate1 if eligible, then the lowest shared eligible dose. Do not select based on expression. Use the first eligible nonpanel compound with a parsable structure under case-insensitive lexicographic ordering of deposited treatment names for the pilot. Preserve exact molecular form. Use the decoder vocabulary intersected with unique measured features across all twelve conditions, with no imputation or effect selection. Mask in panel order by shuffling signature IDs with Python Random(20261219).
+
+## Metadata clarification before inspecting any effects
+
+The sample table has a second set of observations for both MEK inhibitors at each of the three concentrations. A unique plate per treated drug is therefore impossible under PIE's target-level grouping. A single plate was a preference in the protocol. Retain all 12 and require one unambiguous **common** plate at each dose. Verify the precise set of contributing plates by reconciling A549 per-sample counts with PIE totals for treatments and DMSO. If sums do not reconcile, investigate before proceeding. Select the middle shared dose if all three pass. This does not isolate a single plate and may confound pair comparisons.

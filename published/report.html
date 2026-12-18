@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Retrospective study</title><style>@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;color:#122f2d;background:#e2e8e4;font:15px/1.49 Arial,sans-serif}
+article{width:210mm;padding:16mm 18mm 15mm;margin:16px auto;min-height:297mm;background:#f5f0e8;break-after:page}
+article:last-child{break-after:auto}header{font-weight:bold;letter-spacing:1px;color:#006d5f;border-bottom:1px solid;padding-bottom:10px;font-size:13px}
+h1{font:36px/1.09 Georgia,serif;letter-spacing:-.7px;margin:26px 0 20px}h2{font:24px/1.15 Georgia,serif;color:#006d5f;margin:18px 0 7px}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.35;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #b5c5bf;padding:6px 4px}th:first-child,td:first-child{text-align:left}th{color:#006d5f}
+p{margin:12px 0}a{color:#006d5f;overflow-wrap:anywhere}li{margin:12px 0;font-size:14px}
+@media print{article{margin:0;min-height:0}body{background:#f5f0e8}}@media screen and (max-width:800px){article{width:100%;padding:20px;overflow:auto;min-height:0}}</style>
+<article><header>MOSAIC &nbsp; / &nbsp; CELLGEMMA &nbsp; &nbsp; RETROSPECTIVE STUDY &nbsp; · &nbsp; 01</header><h1>Can a predicted signature identify the drug?</h1>
+<p>Michał Babula  /  MOSAIC  /  Independent exploratory computational study</p>
+<h2>Abstract</h2>
+<p>In a retrospective A549 benchmark, CellGemma predictions led to 0 correct drug identities out of 12 at the primary cutoff. Random reassignment gave an expectation of 0.50 (exact upper-tail p = 1). A drug-independent baseline matched 1. Of 72 planned outputs, 36 qualified at 8,192 tokens and 37 at 12,000. Allowing 12,000 tokens did not change the correct identification count (0 at the primary cutoff, 0 with extension).</p>
+<p>Six drugs lacked a usable prediction from at least one starting profile. All six scorable drugs selected Binimetinib at both the 8,192- and 12,000-token cutoffs.</p>
+<p>The strongest match belonged to the correct class for 1 of 12 drugs. In a separate comparison, 2 of six pairs favored the correct assignment. Only 2 pairs could be scored.</p>
+<h2>Introduction</h2>
+<p>A drug effect may resemble a generic response to chemical treatment. Recovering a compound’s identity requires discriminating its signature from alternatives, including a drug that shares its target family. We asked whether the predicted pattern contains enough information for this narrower task.</p>
+<p>We compared model-generated changes with experimentally measured changes from a single cell line. The matching software ranked responses. The model had no access to the anonymous measurements during generation.</p>
+<h2>Interpretation</h2>
+<p>The test describes this fixed panel. Possible training overlap and sparse reference measurements limit inference about other compounds, model generalization or therapeutic effects.</p>
+</article>
+<article><header>MOSAIC &nbsp; / &nbsp; CELLGEMMA &nbsp; &nbsp; RETROSPECTIVE STUDY &nbsp; · &nbsp; 02</header><h1>Twelve compounds in one cell line</h1>
+<p>The question is whether a drug-specific prediction can distinguish one measured transcriptional response from eleven competing responses. A second question is whether it can distinguish two inhibitors of the same target family. A third concerns the cost of allowing longer outputs [1,2].</p>
+<p>We selected A549 (CVCL_0023) and froze eligibility from metadata before reading effects [3–5]. All drugs had measurements at 0.05, 0.5 and 5 µM. The prespecified middle dose gave a common plate 2. PIE pools additional plate 11 observations for both MEK inhibitors. DMSO controls total 60,135 across 14 plates.</p>
+<table>
+<tr><th>Compound</th><th>Class</th><th>PubChem CID</th><th>Plate</th><th>Treated cells</th></tr>
+<tr><td>Bortezomib</td><td>Proteasome</td><td>387447</td><td>2</td><td>2288</td></tr>
+<tr><td>Ixazomib</td><td>Proteasome</td><td>25183872</td><td>2</td><td>3536</td></tr>
+<tr><td>Trametinib</td><td>MEK</td><td>11707110</td><td>2, 11</td><td>4050</td></tr>
+<tr><td>Binimetinib</td><td>MEK</td><td>10288191</td><td>2, 11</td><td>4924</td></tr>
+<tr><td>Dabrafenib</td><td>BRAF</td><td>44462760</td><td>2</td><td>1976</td></tr>
+<tr><td>Encorafenib</td><td>BRAF</td><td>50922675</td><td>2</td><td>1</td></tr>
+<tr><td>Capivasertib</td><td>AKT</td><td>25227436</td><td>2</td><td>3317</td></tr>
+<tr><td>Ipatasertib</td><td>AKT</td><td>24788740</td><td>2</td><td>1139</td></tr>
+<tr><td>AZD-8055</td><td>mTOR kinase</td><td>25262965</td><td>2</td><td>2848</td></tr>
+<tr><td>Sapanisertib</td><td>mTOR kinase</td><td>45375953</td><td>2</td><td>1782</td></tr>
+<tr><td>Pemigatinib</td><td>FGFR</td><td>86705695</td><td>2</td><td>38</td></tr>
+<tr><td>Futibatinib</td><td>FGFR</td><td>71621331</td><td>2</td><td>3161</td></tr>
+</table>
+<p>PubChem identity checks confirmed the deposited connectivity for all compounds [11]. Seven structures leave stereochemistry unspecified. RDKit canonicalization preserved these uncertainties. We used the active ixazomib record. A pharmacological pair is a design stratum and implies no equivalence in potency or selectivity.</p>
+<p>Encorafenib has only one treated cell. Its measured profile offers no estimate of cell-to-cell variation. Pemigatinib has 38 cells. We retained both and made no selection by effect strength. A noisy competitor can alter every ranking.</p>
+</article>
+<article><header>MOSAIC &nbsp; / &nbsp; CELLGEMMA &nbsp; &nbsp; RETROSPECTIVE STUDY &nbsp; · &nbsp; 03</header><h1>From an input profile to a drug signature</h1>
+<p>Google’s CellGemma E4B runs locally in BF16 with eager attention on an Apple M5 Max, 40 GPU cores and 64 GiB unified memory. The study runtime uses macOS 27.2, Python 3.12.16, PyTorch 2.16.0 and Transformers 5.27.1. The official text model has 42 layers. Its separate Tahoe decoder runs in CPU float32 [1,2].</p>
+<p>The first three distinct bundled A549 profiles link to plate 12 DMSO records. They are processed model inputs. Two share a sample. We kept Google’s normalized log1p expression values. The shared baseline clips source plus the Tahoe global shift at zero. Each prompt included the drug name, deposited structure, dose and top 1,000 positive genes for source and baseline, without class labels [6,7].</p>
+<p>Each drug used the same three profiles and two matched seeds (101 and 202). A seeded shuffle (20261218) ordered 72 serial draws. Two separate 4EGI-1 pilot calls use profile 0 and seed 42. The pilot retained the deposited unspecified geometry because the PubChem name lookup and Tahoe CID disagree on the isomer.</p>
+<p>Sampling uses temperature 0.7, top-k 64, top-p 0.95, one beam and KV caching. Every input fit the 16,384-token study context with a 12,000-token allowance. The 8,192 checkpoint does not interrupt a continuing draw. An EOS or end-of-turn token at either exact boundary counts as natural completion. There is no forced stop token [8].</p>
+<p>After excluding incomplete generations, we removed malformed entries, unknown symbols and genes with conflicting signs. We kept the first occurrence of each remaining signed gene. A valid list needs at least one entry. The decoder uses recomputed within-sign ranks, sign counts, task indicator and baseline expression. We check finite vectors and subtract source from baseline plus residual to obtain predicted total change.</p>
+<p>We average eligible seeds within each source, then weight sources equally. A missing source makes the drug unscorable. The drug is the unit of analysis. Source profiles and sampling seeds do not supply independent biological replicates.</p>
+</article>
+<article><header>MOSAIC &nbsp; / &nbsp; CELLGEMMA &nbsp; &nbsp; RETROSPECTIVE STUDY &nbsp; · &nbsp; 04</header><h1>Matching and statistical inference</h1>
+<p>We used the A549 differential expression file from Arc Institute PIE, which reports treated-versus-DMSO log₂ fold change after CP10k normalization and a 5 CPM inclusion threshold [5,12]. The exact uppercase symbol intersection across all twelve conditions and the 19,720-gene decoder vocabulary yielded 10,601 unambiguous genes. We applied no additional significance or effect-size threshold and did not fill missing measurements.</p>
+<p>A seeded shuffle (20261219) assigned opaque signature IDs. The model never received treatment responses or the answer key. Scoring used all twelve candidates for every eligible prediction. The analysis hashes prediction files and anonymous scores before reading the identity map. Computational masking does not prevent an analyst with filesystem access from reconstructing the answer key.</p>
+<p>For each predicted change, we compute float64 Spearman correlations using average ranks. A unique maximum gives one independent call. A tie within 10⁻¹² gives no call. Missing predictions count as unmatched. The primary endpoint is correct first choices out of all twelve at 8,192 tokens. Top-three counts require the worst tied rank to be at most three. Median rank uses available midranks. Missing predictions contribute zero to mean reciprocal rank.</p>
+<p>The exact upper-tail test fixes the calls and reassigns the twelve measured labels. Bitmask dynamic programming counts all 479,001,600 assignments. Inclusion–exclusion checks the result independently. Expected hits equal the number of unique first choices divided by twelve, counting rows separately even when their choices coincide. A second null enumerates the 64 label assignments within pairs.</p>
+<p>These tests assume exchangeability under their respective null hypotheses. Shared target classes, unequal cell counts and pooled plates limit that interpretation. The panel was fixed in advance and cannot represent a random sample of drugs. Secondary analyses are exploratory, without multiplicity adjustment.</p>
+<p>Our shared baseline uses the average of baseline minus source over all three profiles for every drug. Identical predictions cannot discriminate among compounds. Differences in normalization make the predicted and measured magnitudes incomparable. This rank-based endpoint differs from Google’s Pearson delta evaluations [1,9].</p>
+</article>
+<article><header>MOSAIC &nbsp; / &nbsp; CELLGEMMA &nbsp; &nbsp; RETROSPECTIVE STUDY &nbsp; · &nbsp; 05</header><h1>Independent first choices</h1>
+<p>The primary analysis yielded 6 unscorable rows and 0 ambiguous calls. The correct drug fell within the top three for 2/12. Median available rank was 7.5 and mean reciprocal rank was 0.122.</p>
+<table>
+<tr><th>Prediction</th><th>First choice</th><th>True rank</th><th>True ρ</th><th>Top gap</th></tr>
+<tr><td>Bortezomib</td><td>unscorable</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Ixazomib</td><td>unscorable</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Trametinib</td><td>Binimetinib</td><td>2.0</td><td>0.43730</td><td>0.00836</td></tr>
+<tr><td>Binimetinib</td><td>unscorable</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Dabrafenib</td><td>Binimetinib</td><td>2.0</td><td>0.37987</td><td>0.00265</td></tr>
+<tr><td>Encorafenib</td><td>Binimetinib</td><td>11.0</td><td>0.00631</td><td>0.00328</td></tr>
+<tr><td>Capivasertib</td><td>Binimetinib</td><td>6.0</td><td>0.22518</td><td>0.01090</td></tr>
+<tr><td>Ipatasertib</td><td>Binimetinib</td><td>10.0</td><td>0.07053</td><td>0.02519</td></tr>
+<tr><td>AZD-8055</td><td>Binimetinib</td><td>9.0</td><td>0.10609</td><td>0.00638</td></tr>
+<tr><td>Sapanisertib</td><td>unscorable</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Pemigatinib</td><td>unscorable</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Futibatinib</td><td>unscorable</td><td>—</td><td>—</td><td>—</td></tr>
+</table>
+<p>The gap is the strongest minus second-strongest correlation. Dashes indicate missing values. A candidate can win more than one row.</p>
+<p>The observed count differed from its conditional random expectation by -0.500. The shared baseline chose Binimetinib for all twelve drugs. Its only hit came from Binimetinib’s own row, which CellGemma could not score. Both methods scored 0/6 on the same six rows.</p>
+<p>Among the 6 calls, 1 selected the wrong drug within the correct class and 5 selected a different class. The exact test restricted to within-pair swaps yielded p = 1 for the first-choice count.</p>
+</article>
+<article><header>MOSAIC &nbsp; / &nbsp; CELLGEMMA &nbsp; &nbsp; RETROSPECTIVE STUDY &nbsp; · &nbsp; 06</header><h1>Pair discrimination and cost of extension</h1>
+<p>The margin equals the sum of correctly paired correlations minus the sum after swapping the two labels. This assignment comparison can favor the correct pairing even when neither drug ranks first overall.</p>
+<table>
+<tr><th>Pair</th><th>Correct sum</th><th>Swapped sum</th><th>Margin</th><th>Outcome</th></tr>
+<tr><td>Bortezomib / Ixazomib</td><td>—</td><td>—</td><td>—</td><td>missing</td></tr>
+<tr><td>Trametinib / Binimetinib</td><td>—</td><td>—</td><td>—</td><td>missing</td></tr>
+<tr><td>Dabrafenib / Encorafenib</td><td>0.38618</td><td>0.36137</td><td>0.02482</td><td>correct</td></tr>
+<tr><td>Capivasertib / Ipatasertib</td><td>0.29571</td><td>0.23684</td><td>0.05887</td><td>correct</td></tr>
+<tr><td>AZD-8055 / Sapanisertib</td><td>—</td><td>—</td><td>—</td><td>missing</td></tr>
+<tr><td>Pemigatinib / Futibatinib</td><td>—</td><td>—</td><td>—</td><td>missing</td></tr>
+</table>
+<table>
+<tr><th>Cutoff</th><th>Natural</th><th>QC pass</th><th>Hits</th><th>Class hits</th><th>Pairs favored</th></tr>
+<tr><td>8192</td><td>36</td><td>36</td><td>0</td><td>1</td><td>2</td></tr>
+<tr><td>12000</td><td>37</td><td>37</td><td>0</td><td>1</td><td>2</td></tr>
+</table>
+<p>Of 36 continuing draws, 1 ended naturally after the primary checkpoint. The number of late completions failing quality checks was 0. The extra 135,969 tokens took 4686.9 seconds. The recovery rate was 2.78% at 78.12 minutes per recovery.</p>
+<p>Allowing 12,000 tokens did not change the correct identification count (0 at the primary cutoff, 0 with extension). These are nested prefixes of a single sampled trajectory per job. Timing reflects the observer callback and may lag a generated token on Metal.</p>
+<p>Among natural completions, 36/36 and 37/37 had repeated signed genes. Conflicts occurred in 6/36 and 7/37, respectively.</p>
+</article>
+<article><header>MOSAIC &nbsp; / &nbsp; CELLGEMMA &nbsp; &nbsp; RETROSPECTIVE STUDY &nbsp; · &nbsp; 07</header><h1>Technical performance and sensitivity</h1>
+<p>The two 4EGI-1 pilots produced 1,509 and 1,509 tokens. Their sequences were identical on replay. The panel generation window spanned 4.69 hours. Median throughput including prompt processing was 31.55 tokens/s across 72 recorded outputs. The highest sampled Metal driver allocation was 18.71 GiB. Sampling can miss transient peaks.</p>
+<p>At the primary cutoff, generation required 2030.2 seconds per scorable compound. Cost per hit is undefined when no drugs match. The table shows exploratory comparisons on the fixed panel.</p>
+<table>
+<tr><th>Analysis</th><th>Hits at 8,192</th><th>Unscorable</th><th>Hits at 12,000</th><th>Unscorable</th></tr>
+<tr><td>Pearson</td><td>3</td><td>6</td><td>3</td><td>6</td></tr>
+<tr><td>Cosine</td><td>2</td><td>6</td><td>2</td><td>6</td></tr>
+<tr><td>Signed overlap</td><td>0</td><td>6</td><td>0</td><td>6</td></tr>
+<tr><td>Jaccard</td><td>1</td><td>6</td><td>1</td><td>6</td></tr>
+<tr><td>Residual</td><td>4</td><td>6</td><td>4</td><td>6</td></tr>
+<tr><td>Exclude contradictions</td><td>0</td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>Exclude duplicates</td><td>0</td><td>12</td><td>0</td><td>12</td></tr>
+<tr><td>Seed 101</td><td>0</td><td>6</td><td>0</td><td>6</td></tr>
+<tr><td>Seed 202</td><td>0</td><td>9</td><td>0</td><td>9</td></tr>
+<tr><td>Omit source 0</td><td>0</td><td>6</td><td>0</td><td>6</td></tr>
+<tr><td>Omit source 1</td><td>1</td><td>5</td><td>1</td><td>5</td></tr>
+<tr><td>Omit source 2</td><td>1</td><td>5</td><td>1</td><td>5</td></tr>
+</table>
+<p>Signed overlap and Jaccard use the 100 largest absolute changes with their directions. Strict exclusions remove entire affected draws. Source omissions assess dependence on a starting profile. Changes in coverage can change the number of hits even when no shared ranking improves.</p>
+<p>A complete one-to-one assignment was impossible because 6 predictions were missing.</p>
+</article>
+<article><header>MOSAIC &nbsp; / &nbsp; CELLGEMMA &nbsp; &nbsp; RETROSPECTIVE STUDY &nbsp; · &nbsp; 08</header><h1>Discussion and conclusions</h1>
+<h2>What the rankings reveal</h2>
+<p>Six drugs lacked a usable prediction from at least one starting profile. All six scorable drugs selected Binimetinib at both the 8,192- and 12,000-token cutoffs. Trametinib was the only correct class call. Its measured profile ranked second, just behind the other MEK inhibitor. Independent scoring allows repeated winners.</p>
+<p>At 12,000 tokens, 2/12 true identities ranked in the top three. Median rank was 7.5 and mean reciprocal rank was 0.1233, compared with 0.1224 initially. There were 6 unscorable drugs, 0 ties, 1 same-class error and 5 different-class errors. The extra Ipatasertib run improved its rank from tenth to ninth. The AKT margin rose from +0.05887 to +0.06989. The BRAF margin relies on a single treated Encorafenib cell.</p>
+<p>At both cutoffs, exactly 239,500,800 label assignments yielded zero hits and the same number yielded one. The 64 within-pair swaps also split evenly, 32 each. No assignment could give more than one hit because all six calls chose the same candidate. Zero hits occurred in half of all assignments.</p>
+<h2>Exploratory results</h2>
+<p>Using the decoded residual alone yielded 4/12 hits at both cutoffs for Trametinib, Dabrafenib, Capivasertib and Ipatasertib. This comparison relates deviations from the shared baseline to measured total changes. The shared shift may obscure differences between drugs. This hypothesis needs an independent test.</p>
+<p>Across 36 eligible primary draws, same-drug similarity had Spearman correlations of -0.193 with length and -0.190 with duration. These repeated draws are dependent. Using each source alone gave 1, 0, 1 hits out of twelve in source order. The set of eligible compounds varied.</p>
+<h2>Conclusion</h2>
+<p>In this retrospective A549 panel, total-change rankings showed no advantage over the shared baseline on comparable rows. Longer generation added computation without resolving a single new drug identity.</p>
+</article>
+<article><header>MOSAIC &nbsp; / &nbsp; CELLGEMMA &nbsp; &nbsp; RETROSPECTIVE STUDY &nbsp; · &nbsp; 09</header><h1>Scope and reproducibility</h1>
+<p>The study is retrospective. CellGemma used Tahoe during development. The public split descriptions do not establish whether these compounds, A549 contexts or dose combinations were withheld [1,9,10]. Community reconstructions cannot establish exclusion. Masking the response labels at scoring time cannot remove training overlap.</p>
+<p>The source profiles come from a different plate than the common treatment plate, and their linked controls may contribute to the pooled reference. The shared background signal, stereochemical uncertainty and sparse treatment conditions complicate attribution. Neither a favorable nor an unfavorable match establishes clinical efficacy, mechanism or prospective discovery.</p>
+<p>To reproduce the study in a clean checkout, use ./experiment setup, ./experiment validate and ./experiment run. Monitor with ./experiment status and restart interrupted work with ./experiment resume. Recreate downstream calculations with ./experiment decode, ./experiment analyze and ./experiment report. Run ./experiment verify to check the outputs.</p>
+<p>The project records dependency versions in uv.lock, hardware in environment/hardware.txt and input hashes in metadata/decision.json and manifests/experiment.json. The reference hash audit is in reproducibility/reference_audit.json. The statistical pipeline checks every available correlation separately with SciPy.</p>
+<p>Model revision 6212145e0131d3744171739ea5232afc6aaa7c76. Tahoe revision 349e2a55f5538a3e73b32a06c6bdd8e9e87011e8. PIE revision 0d5089a2b4f13239383f135ef8e2db2462a00808. The separate LM Studio GGUF installation is excluded from all study calculations.</p>
+<p>Sources for numerical checks include metadata/panel.json, metadata/gene_mapping.json, pilot/summary.json, predictions/index.json, results/primary_8192.json, results/extended_12000.json and results/comparison.json. Replaying a saved output is distinct from reproducing a stochastic trajectory on different hardware or software.</p>
+</article>
+<article><header>MOSAIC &nbsp; / &nbsp; CELLGEMMA &nbsp; &nbsp; RETROSPECTIVE STUDY &nbsp; · &nbsp; 10</header><h1>References</h1>
+<ol>
+<li><a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf">CellGemma Team. Predicting transcriptional responses to diverse perturbations with CellGemma. Google DeepMind, 2026. Table M.4 and methods M.2.</a></li>
+<li><a href="https://huggingface.co/google/cellgemma-e4b/tree/6212145e0131d3744171739ea5232afc6aaa7c76">Google. CellGemma E4B checkpoint, tokenizer, Tahoe controls and expression decoder.</a></li>
+<li><a href="https://doi.org/10.1016/j.cell.2026.08.035">Zhang J, et al. Tahoe-100M. Mapping drug-induced molecular phenotypes at single-cell resolution. Cell. 2026.</a></li>
+<li><a href="https://huggingface.co/datasets/tahoebio/Tahoe-100M/tree/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/metadata">Tahoe Bio. Tahoe-100M experimental metadata.</a></li>
+<li><a href="https://doi.org/10.57967/hf/11209">Arc Institute. PIE Tahoe-100M, A549 differential expression.</a></li>
+<li><a href="https://gemma.ai/models/cellgemma/inference/">Google. CellGemma prediction templates and generation guidance.</a></li>
+<li><a href="https://huggingface.co/spaces/google/cellgemma/blob/328fef021e6f56f780da3a6f27a67b7c7a2c3d1d/engine.py">Google. Two-stage CellGemma example implementation.</a></li>
+<li><a href="https://huggingface.co/docs/transformers/main/en/main_classes/text_generation">Hugging Face. GenerationConfig and generation methods.</a></li>
+<li><a href="https://gemma.ai/models/cellgemma/model-card/">Google. CellGemma model card.</a></li>
+<li><a href="https://huggingface.co/google/cellgemma-e4b/discussions/1">CellGemma community. Discussion of held-out IDs and missing split definitions.</a></li>
+<li><a href="https://pubchem.ncbi.nlm.nih.gov/">NCBI. PubChem. Compound records are identified by CID in the cohort table.</a></li>
+<li><a href="https://huggingface.co/datasets/arcinstitute/PIE_tahoe100m/blob/0d5089a2b4f13239383f135ef8e2db2462a00808/README.md">Arc Institute. PIE reference file schema and processing methods.</a></li>
+</ol>
+</article></html>

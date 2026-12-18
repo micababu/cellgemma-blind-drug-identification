@@ -1,0 +1,342 @@
+[
+  {
+    "name": "Bortezomib",
+    "drug": "Bortezomib",
+    "id": "CID387447",
+    "pubchem_cid": 387447,
+    "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/387447",
+    "smiles": "B(C(CC(C)C)NC(=O)C(CC1=CC=CC=C1)NC(=O)C2=NC=CN=C2)(O)O",
+    "deposited_inchikey": "GXJABQQUPOEUTA-UHFFFAOYSA-N",
+    "pubchem_inchikey": "GXJABQQUPOEUTA-RDJZCZTQSA-N",
+    "lookup_cid": 387447,
+    "identity": "connectivity only, stereo unspecified in Tahoe SMILES",
+    "tahoe_targets": "PSMB5",
+    "concentration": 0.5,
+    "plate": "plate2",
+    "target": "[('Bortezomib', 0.5, 'uM')]",
+    "plates": [
+      "plate2"
+    ],
+    "samples": [
+      "smp_1651"
+    ],
+    "target_ncells": 2288,
+    "ref_ncells": 60135,
+    "pair": 1,
+    "group": "Proteasome",
+    "mechanism": "Reversible proteasome inhibition",
+    "target_reference": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/bortezomib"
+  },
+  {
+    "name": "Ixazomib",
+    "drug": "Ixazomib",
+    "id": "CID25183872",
+    "pubchem_cid": 25183872,
+    "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/25183872",
+    "smiles": "B(C(CC(C)C)NC(=O)CNC(=O)C1=C(C=CC(=C1)Cl)Cl)(O)O",
+    "deposited_inchikey": "MXAYKZJJDUDWDS-UHFFFAOYSA-N",
+    "pubchem_inchikey": "MXAYKZJJDUDWDS-LBPRGKRZSA-N",
+    "lookup_cid": 25183872,
+    "identity": "connectivity only, stereo unspecified in Tahoe SMILES",
+    "tahoe_targets": "PSMB5",
+    "concentration": 0.5,
+    "plate": "plate2",
+    "target": "[('Ixazomib', 0.5, 'uM')]",
+    "plates": [
+      "plate2"
+    ],
+    "samples": [
+      "smp_1665"
+    ],
+    "target_ncells": 3536,
+    "ref_ncells": 60135,
+    "pair": 1,
+    "group": "Proteasome",
+    "mechanism": "Proteasome inhibition, active boronic acid",
+    "target_reference": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:90942"
+  },
+  {
+    "name": "Trametinib",
+    "drug": "Trametinib",
+    "id": "CID11707110",
+    "pubchem_cid": 11707110,
+    "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/11707110",
+    "smiles": "CC1=C2C(=C(N(C1=O)C)NC3=C(C=C(C=C3)I)F)C(=O)N(C(=O)N2C4=CC=CC(=C4)NC(=O)C)C5CC5",
+    "deposited_inchikey": "LIRYPHYGHXZJBZ-UHFFFAOYSA-N",
+    "pubchem_inchikey": "LIRYPHYGHXZJBZ-UHFFFAOYSA-N",
+    "lookup_cid": 11707110,
+    "identity": "full InChIKey",
+    "tahoe_targets": "MAP2K1, MAP2K2",
+    "concentration": 0.5,
+    "plate": "plate2",
+    "target": "[('Trametinib', 0.5, 'uM')]",
+    "plates": [
+      "plate2",
+      "plate11"
+    ],
+    "samples": [
+      "smp_1625",
+      "smp_2523"
+    ],
+    "target_ncells": 4050,
+    "ref_ncells": 60135,
+    "pair": 2,
+    "group": "MEK",
+    "mechanism": "MEK1/2 inhibition",
+    "target_reference": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/trametinib-dimethyl-sulfoxide"
+  },
+  {
+    "name": "Binimetinib",
+    "drug": "Binimetinib",
+    "id": "CID10288191",
+    "pubchem_cid": 10288191,
+    "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/10288191",
+    "smiles": "CN1C=NC2=C1C=C(C(=C2F)NC3=C(C=C(C=C3)Br)F)C(=O)NOCCO",
+    "deposited_inchikey": "ACWZRVQXLIRSDF-UHFFFAOYSA-N",
+    "pubchem_inchikey": "ACWZRVQXLIRSDF-UHFFFAOYSA-N",
+    "lookup_cid": 10288191,
+    "identity": "full InChIKey",
+    "tahoe_targets": "MAP2K1, MAP2K2",
+    "concentration": 0.5,
+    "plate": "plate2",
+    "target": "[('Binimetinib', 0.5, 'uM')]",
+    "plates": [
+      "plate2",
+      "plate11"
+    ],
+    "samples": [
+      "smp_1614",
+      "smp_2543"
+    ],
+    "target_ncells": 4924,
+    "ref_ncells": 60135,
+    "pair": 2,
+    "group": "MEK",
+    "mechanism": "MEK1/2 inhibition",
+    "target_reference": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/binimetinib"
+  },
+  {
+    "name": "Dabrafenib",
+    "drug": "Dabrafenib",
+    "id": "CID44462760",
+    "pubchem_cid": 44462760,
+    "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/44462760",
+    "smiles": "CC(C)(C)C1=NC(=C(S1)C2=NC(=NC=C2)N)C3=C(C(=CC=C3)NS(=O)(=O)C4=C(C=CC=C4F)F)F",
+    "deposited_inchikey": "BFSMGDJOXZAERB-UHFFFAOYSA-N",
+    "pubchem_inchikey": "BFSMGDJOXZAERB-UHFFFAOYSA-N",
+    "lookup_cid": 44462760,
+    "identity": "full InChIKey",
+    "tahoe_targets": "BRAF, RAF1",
+    "concentration": 0.5,
+    "plate": "plate2",
+    "target": "[('Dabrafenib', 0.5, 'uM')]",
+    "plates": [
+      "plate2"
+    ],
+    "samples": [
+      "smp_1621"
+    ],
+    "target_ncells": 1976,
+    "ref_ncells": 60135,
+    "pair": 3,
+    "group": "BRAF",
+    "mechanism": "BRAF inhibition",
+    "target_reference": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/dabrafenib"
+  },
+  {
+    "name": "Encorafenib",
+    "drug": "Encorafenib",
+    "id": "CID50922675",
+    "pubchem_cid": 50922675,
+    "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/50922675",
+    "smiles": "CC(C)N1C=C(C(=N1)C2=C(C(=CC(=C2)Cl)NS(=O)(=O)C)F)C3=NC(=NC=C3)NCC(C)NC(=O)OC",
+    "deposited_inchikey": "CMJCXYNUCSMDBY-UHFFFAOYSA-N",
+    "pubchem_inchikey": "CMJCXYNUCSMDBY-ZDUSSCGKSA-N",
+    "lookup_cid": 50922675,
+    "identity": "connectivity only, stereo unspecified in Tahoe SMILES",
+    "tahoe_targets": "BRAF",
+    "concentration": 0.5,
+    "plate": "plate2",
+    "target": "[('Encorafenib', 0.5, 'uM')]",
+    "plates": [
+      "plate2"
+    ],
+    "samples": [
+      "smp_1622"
+    ],
+    "target_ncells": 1,
+    "ref_ncells": 60135,
+    "pair": 3,
+    "group": "BRAF",
+    "mechanism": "RAF inhibition including BRAF",
+    "target_reference": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/encorafenib"
+  },
+  {
+    "name": "Capivasertib",
+    "drug": "Capivasertib",
+    "id": "CID25227436",
+    "pubchem_cid": 25227436,
+    "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/25227436",
+    "smiles": "C1CN(CCC1(C(=O)NC(CCO)C2=CC=C(C=C2)Cl)N)C3=NC=NC4=C3C=CN4",
+    "deposited_inchikey": "JDUBGYFRJFOXQC-UHFFFAOYSA-N",
+    "pubchem_inchikey": "JDUBGYFRJFOXQC-KRWDZBQOSA-N",
+    "lookup_cid": 25227436,
+    "identity": "connectivity only, stereo unspecified in Tahoe SMILES",
+    "tahoe_targets": "AKT1, AKT2, AKT3, RPS6KB1, PRKACA, ROCK2, ROCK1",
+    "concentration": 0.5,
+    "plate": "plate2",
+    "target": "[('Capivasertib', 0.5, 'uM')]",
+    "plates": [
+      "plate2"
+    ],
+    "samples": [
+      "smp_1596"
+    ],
+    "target_ncells": 3317,
+    "ref_ncells": 60135,
+    "pair": 4,
+    "group": "AKT",
+    "mechanism": "AKT inhibition",
+    "target_reference": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/capivasertib"
+  },
+  {
+    "name": "Ipatasertib",
+    "drug": "Ipatasertib",
+    "id": "CID24788740",
+    "pubchem_cid": 24788740,
+    "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/24788740",
+    "smiles": "CC1CC(C2=C1C(=NC=N2)N3CCN(CC3)C(=O)C(CNC(C)C)C4=CC=C(C=C4)Cl)O",
+    "deposited_inchikey": "GRZXWCHAXNAUHY-UHFFFAOYSA-N",
+    "pubchem_inchikey": "GRZXWCHAXNAUHY-NSISKUIASA-N",
+    "lookup_cid": 24788740,
+    "identity": "connectivity only, stereo unspecified in Tahoe SMILES",
+    "tahoe_targets": "AKT1, AKT2, AKT3",
+    "concentration": 0.5,
+    "plate": "plate2",
+    "target": "[('Ipatasertib', 0.5, 'uM')]",
+    "plates": [
+      "plate2"
+    ],
+    "samples": [
+      "smp_1632"
+    ],
+    "target_ncells": 1139,
+    "ref_ncells": 60135,
+    "pair": 4,
+    "group": "AKT",
+    "mechanism": "AKT inhibition",
+    "target_reference": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ipatasertib"
+  },
+  {
+    "name": "AZD-8055",
+    "drug": "AZD-8055",
+    "id": "CID25262965",
+    "pubchem_cid": 25262965,
+    "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/25262965",
+    "smiles": "CC1COCCN1C2=NC(=NC3=C2C=CC(=N3)C4=CC(=C(C=C4)OC)CO)N5CCOCC5C",
+    "deposited_inchikey": "KVLFRAWTRWDEDF-UHFFFAOYSA-N",
+    "pubchem_inchikey": "KVLFRAWTRWDEDF-IRXDYDNUSA-N",
+    "lookup_cid": 25262965,
+    "identity": "connectivity only, stereo unspecified in Tahoe SMILES",
+    "tahoe_targets": "MTOR",
+    "concentration": 0.5,
+    "plate": "plate2",
+    "target": "[('AZD-8055', 0.5, 'uM')]",
+    "plates": [
+      "plate2"
+    ],
+    "samples": [
+      "smp_1613"
+    ],
+    "target_ncells": 2848,
+    "ref_ncells": 60135,
+    "pair": 5,
+    "group": "mTOR kinase",
+    "mechanism": "mTORC1/2 kinase inhibition",
+    "target_reference": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:91329"
+  },
+  {
+    "name": "Sapanisertib",
+    "drug": "Sapanisertib",
+    "id": "CID45375953",
+    "pubchem_cid": 45375953,
+    "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/45375953",
+    "smiles": "CC(C)N1C2=NC=NC(=C2C(=N1)C3=CC4=C(C=C3)OC(=N4)N)N",
+    "deposited_inchikey": "GYLDXIAOMVERTK-UHFFFAOYSA-N",
+    "pubchem_inchikey": "GYLDXIAOMVERTK-UHFFFAOYSA-N",
+    "lookup_cid": 45375953,
+    "identity": "full InChIKey",
+    "tahoe_targets": "MTOR",
+    "concentration": 0.5,
+    "plate": "plate2",
+    "target": "[('Sapanisertib', 0.5, 'uM')]",
+    "plates": [
+      "plate2"
+    ],
+    "samples": [
+      "smp_1633"
+    ],
+    "target_ncells": 1782,
+    "ref_ncells": 60135,
+    "pair": 5,
+    "group": "mTOR kinase",
+    "mechanism": "mTORC1/2 kinase inhibition",
+    "target_reference": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/sapanisertib"
+  },
+  {
+    "name": "Pemigatinib",
+    "drug": "Pemigatinib",
+    "id": "CID86705695",
+    "pubchem_cid": 86705695,
+    "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/86705695",
+    "smiles": "CCN1C2=C3C=C(NC3=NC=C2CN(C1=O)C4=C(C(=CC(=C4F)OC)OC)F)CN5CCOCC5",
+    "deposited_inchikey": "HCDMJFOHIXMBOV-UHFFFAOYSA-N",
+    "pubchem_inchikey": "HCDMJFOHIXMBOV-UHFFFAOYSA-N",
+    "lookup_cid": 86705695,
+    "identity": "full InChIKey",
+    "tahoe_targets": "FGFR1, FGFR2, FGFR3, FGFR4",
+    "concentration": 0.5,
+    "plate": "plate2",
+    "target": "[('Pemigatinib', 0.5, 'uM')]",
+    "plates": [
+      "plate2"
+    ],
+    "samples": [
+      "smp_1594"
+    ],
+    "target_ncells": 38,
+    "ref_ncells": 60135,
+    "pair": 6,
+    "group": "FGFR",
+    "mechanism": "FGFR1/2/3 inhibition",
+    "target_reference": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pemigatinib"
+  },
+  {
+    "name": "Futibatinib",
+    "drug": "Futibatinib",
+    "id": "CID71621331",
+    "pubchem_cid": 71621331,
+    "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/71621331",
+    "smiles": "COC1=CC(=CC(=C1)C#CC2=NN(C3=NC=NC(=C23)N)C4CCN(C4)C(=O)C=C)OC",
+    "deposited_inchikey": "KEIPNCCJPRMIAX-UHFFFAOYSA-N",
+    "pubchem_inchikey": "KEIPNCCJPRMIAX-HNNXBMFYSA-N",
+    "lookup_cid": 71621331,
+    "identity": "connectivity only, stereo unspecified in Tahoe SMILES",
+    "tahoe_targets": "FGFR1, FGFR2, FGFR3, FGFR4",
+    "concentration": 0.5,
+    "plate": "plate2",
+    "target": "[('Futibatinib', 0.5, 'uM')]",
+    "plates": [
+      "plate2"
+    ],
+    "samples": [
+      "smp_1655"
+    ],
+    "target_ncells": 3161,
+    "ref_ncells": 60135,
+    "pair": 6,
+    "group": "FGFR",
+    "mechanism": "Irreversible FGFR inhibition",
+    "target_reference": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/futibatinib"
+  }
+]

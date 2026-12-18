@@ -1,0 +1,478 @@
+{
+  "eligible": {
+    "0.05": "plate1",
+    "0.5": "plate2",
+    "5.0": "plate3"
+  },
+  "concentration_um": 0.5,
+  "common_plate": "plate2",
+  "by_name": {
+    "Bortezomib": {
+      "0.05": {
+        "target": "[('Bortezomib', 0.05, 'uM')]",
+        "plates": [
+          "plate1"
+        ],
+        "samples": [
+          "smp_1555"
+        ],
+        "target_ncells": 1069,
+        "ref_ncells": 60135
+      },
+      "0.5": {
+        "target": "[('Bortezomib', 0.5, 'uM')]",
+        "plates": [
+          "plate2"
+        ],
+        "samples": [
+          "smp_1651"
+        ],
+        "target_ncells": 2288,
+        "ref_ncells": 60135
+      },
+      "5.0": {
+        "target": "[('Bortezomib', 5.0, 'uM')]",
+        "plates": [
+          "plate3"
+        ],
+        "samples": [
+          "smp_1747"
+        ],
+        "target_ncells": 366,
+        "ref_ncells": 60135
+      }
+    },
+    "Ixazomib": {
+      "0.05": {
+        "target": "[('Ixazomib', 0.05, 'uM')]",
+        "plates": [
+          "plate1"
+        ],
+        "samples": [
+          "smp_1569"
+        ],
+        "target_ncells": 904,
+        "ref_ncells": 60135
+      },
+      "0.5": {
+        "target": "[('Ixazomib', 0.5, 'uM')]",
+        "plates": [
+          "plate2"
+        ],
+        "samples": [
+          "smp_1665"
+        ],
+        "target_ncells": 3536,
+        "ref_ncells": 60135
+      },
+      "5.0": {
+        "target": "[('Ixazomib', 5.0, 'uM')]",
+        "plates": [
+          "plate3"
+        ],
+        "samples": [
+          "smp_1761"
+        ],
+        "target_ncells": 710,
+        "ref_ncells": 60135
+      }
+    },
+    "Trametinib": {
+      "0.05": {
+        "target": "[('Trametinib', 0.05, 'uM')]",
+        "plates": [
+          "plate1",
+          "plate10"
+        ],
+        "samples": [
+          "smp_1529",
+          "smp_2427"
+        ],
+        "target_ncells": 2424,
+        "ref_ncells": 60135
+      },
+      "0.5": {
+        "target": "[('Trametinib', 0.5, 'uM')]",
+        "plates": [
+          "plate2",
+          "plate11"
+        ],
+        "samples": [
+          "smp_1625",
+          "smp_2523"
+        ],
+        "target_ncells": 4050,
+        "ref_ncells": 60135
+      },
+      "5.0": {
+        "target": "[('Trametinib', 5.0, 'uM')]",
+        "plates": [
+          "plate3",
+          "plate12"
+        ],
+        "samples": [
+          "smp_1721",
+          "smp_2619"
+        ],
+        "target_ncells": 6207,
+        "ref_ncells": 60135
+      }
+    },
+    "Binimetinib": {
+      "0.05": {
+        "target": "[('Binimetinib', 0.05, 'uM')]",
+        "plates": [
+          "plate1",
+          "plate10"
+        ],
+        "samples": [
+          "smp_1518",
+          "smp_2447"
+        ],
+        "target_ncells": 5364,
+        "ref_ncells": 60135
+      },
+      "0.5": {
+        "target": "[('Binimetinib', 0.5, 'uM')]",
+        "plates": [
+          "plate2",
+          "plate11"
+        ],
+        "samples": [
+          "smp_1614",
+          "smp_2543"
+        ],
+        "target_ncells": 4924,
+        "ref_ncells": 60135
+      },
+      "5.0": {
+        "target": "[('Binimetinib', 5.0, 'uM')]",
+        "plates": [
+          "plate3",
+          "plate12"
+        ],
+        "samples": [
+          "smp_1710",
+          "smp_2639"
+        ],
+        "target_ncells": 5296,
+        "ref_ncells": 60135
+      }
+    },
+    "Dabrafenib": {
+      "0.05": {
+        "target": "[('Dabrafenib', 0.05, 'uM')]",
+        "plates": [
+          "plate1"
+        ],
+        "samples": [
+          "smp_1525"
+        ],
+        "target_ncells": 1932,
+        "ref_ncells": 60135
+      },
+      "0.5": {
+        "target": "[('Dabrafenib', 0.5, 'uM')]",
+        "plates": [
+          "plate2"
+        ],
+        "samples": [
+          "smp_1621"
+        ],
+        "target_ncells": 1976,
+        "ref_ncells": 60135
+      },
+      "5.0": {
+        "target": "[('Dabrafenib', 5.0, 'uM')]",
+        "plates": [
+          "plate3"
+        ],
+        "samples": [
+          "smp_1717"
+        ],
+        "target_ncells": 3647,
+        "ref_ncells": 60135
+      }
+    },
+    "Encorafenib": {
+      "0.05": {
+        "target": "[('Encorafenib', 0.05, 'uM')]",
+        "plates": [
+          "plate1"
+        ],
+        "samples": [
+          "smp_1526"
+        ],
+        "target_ncells": 2265,
+        "ref_ncells": 60135
+      },
+      "0.5": {
+        "target": "[('Encorafenib', 0.5, 'uM')]",
+        "plates": [
+          "plate2"
+        ],
+        "samples": [
+          "smp_1622"
+        ],
+        "target_ncells": 1,
+        "ref_ncells": 60135
+      },
+      "5.0": {
+        "target": "[('Encorafenib', 5.0, 'uM')]",
+        "plates": [
+          "plate3"
+        ],
+        "samples": [
+          "smp_1718"
+        ],
+        "target_ncells": 3370,
+        "ref_ncells": 60135
+      }
+    },
+    "Capivasertib": {
+      "0.05": {
+        "target": "[('Capivasertib', 0.05, 'uM')]",
+        "plates": [
+          "plate1"
+        ],
+        "samples": [
+          "smp_1500"
+        ],
+        "target_ncells": 1839,
+        "ref_ncells": 60135
+      },
+      "0.5": {
+        "target": "[('Capivasertib', 0.5, 'uM')]",
+        "plates": [
+          "plate2"
+        ],
+        "samples": [
+          "smp_1596"
+        ],
+        "target_ncells": 3317,
+        "ref_ncells": 60135
+      },
+      "5.0": {
+        "target": "[('Capivasertib', 5.0, 'uM')]",
+        "plates": [
+          "plate3"
+        ],
+        "samples": [
+          "smp_1692"
+        ],
+        "target_ncells": 683,
+        "ref_ncells": 60135
+      }
+    },
+    "Ipatasertib": {
+      "0.05": {
+        "target": "[('Ipatasertib', 0.05, 'uM')]",
+        "plates": [
+          "plate1"
+        ],
+        "samples": [
+          "smp_1536"
+        ],
+        "target_ncells": 1513,
+        "ref_ncells": 60135
+      },
+      "0.5": {
+        "target": "[('Ipatasertib', 0.5, 'uM')]",
+        "plates": [
+          "plate2"
+        ],
+        "samples": [
+          "smp_1632"
+        ],
+        "target_ncells": 1139,
+        "ref_ncells": 60135
+      },
+      "5.0": {
+        "target": "[('Ipatasertib', 5.0, 'uM')]",
+        "plates": [
+          "plate3"
+        ],
+        "samples": [
+          "smp_1728"
+        ],
+        "target_ncells": 2628,
+        "ref_ncells": 60135
+      }
+    },
+    "AZD-8055": {
+      "0.05": {
+        "target": "[('AZD-8055', 0.05, 'uM')]",
+        "plates": [
+          "plate1"
+        ],
+        "samples": [
+          "smp_1517"
+        ],
+        "target_ncells": 2356,
+        "ref_ncells": 60135
+      },
+      "0.5": {
+        "target": "[('AZD-8055', 0.5, 'uM')]",
+        "plates": [
+          "plate2"
+        ],
+        "samples": [
+          "smp_1613"
+        ],
+        "target_ncells": 2848,
+        "ref_ncells": 60135
+      },
+      "5.0": {
+        "target": "[('AZD-8055', 5.0, 'uM')]",
+        "plates": [
+          "plate3"
+        ],
+        "samples": [
+          "smp_1709"
+        ],
+        "target_ncells": 1987,
+        "ref_ncells": 60135
+      }
+    },
+    "Sapanisertib": {
+      "0.05": {
+        "target": "[('Sapanisertib', 0.05, 'uM')]",
+        "plates": [
+          "plate1"
+        ],
+        "samples": [
+          "smp_1537"
+        ],
+        "target_ncells": 2256,
+        "ref_ncells": 60135
+      },
+      "0.5": {
+        "target": "[('Sapanisertib', 0.5, 'uM')]",
+        "plates": [
+          "plate2"
+        ],
+        "samples": [
+          "smp_1633"
+        ],
+        "target_ncells": 1782,
+        "ref_ncells": 60135
+      },
+      "5.0": {
+        "target": "[('Sapanisertib', 5.0, 'uM')]",
+        "plates": [
+          "plate3"
+        ],
+        "samples": [
+          "smp_1729"
+        ],
+        "target_ncells": 2839,
+        "ref_ncells": 60135
+      }
+    },
+    "Pemigatinib": {
+      "0.05": {
+        "target": "[('Pemigatinib', 0.05, 'uM')]",
+        "plates": [
+          "plate1"
+        ],
+        "samples": [
+          "smp_1498"
+        ],
+        "target_ncells": 1465,
+        "ref_ncells": 60135
+      },
+      "0.5": {
+        "target": "[('Pemigatinib', 0.5, 'uM')]",
+        "plates": [
+          "plate2"
+        ],
+        "samples": [
+          "smp_1594"
+        ],
+        "target_ncells": 38,
+        "ref_ncells": 60135
+      },
+      "5.0": {
+        "target": "[('Pemigatinib', 5.0, 'uM')]",
+        "plates": [
+          "plate3"
+        ],
+        "samples": [
+          "smp_1690"
+        ],
+        "target_ncells": 1112,
+        "ref_ncells": 60135
+      }
+    },
+    "Futibatinib": {
+      "0.05": {
+        "target": "[('Futibatinib', 0.05, 'uM')]",
+        "plates": [
+          "plate1"
+        ],
+        "samples": [
+          "smp_1559"
+        ],
+        "target_ncells": 1725,
+        "ref_ncells": 60135
+      },
+      "0.5": {
+        "target": "[('Futibatinib', 0.5, 'uM')]",
+        "plates": [
+          "plate2"
+        ],
+        "samples": [
+          "smp_1655"
+        ],
+        "target_ncells": 3161,
+        "ref_ncells": 60135
+      },
+      "5.0": {
+        "target": "[('Futibatinib', 5.0, 'uM')]",
+        "plates": [
+          "plate3"
+        ],
+        "samples": [
+          "smp_1751"
+        ],
+        "target_ncells": 633,
+        "ref_ncells": 60135
+      }
+    },
+    "4EGI-1": {
+      "0.05": {
+        "target": "[('4EGI-1', 0.05, 'uM')]",
+        "plates": [
+          "plate1"
+        ],
+        "samples": [
+          "smp_1566"
+        ],
+        "target_ncells": 1378,
+        "ref_ncells": 60135
+      },
+      "0.5": {
+        "target": "[('4EGI-1', 0.5, 'uM')]",
+        "plates": [
+          "plate2"
+        ],
+        "samples": [
+          "smp_1662"
+        ],
+        "target_ncells": 3537,
+        "ref_ncells": 60135
+      },
+      "5.0": {
+        "target": "[('4EGI-1', 5.0, 'uM')]",
+        "plates": [
+          "plate3"
+        ],
+        "samples": [
+          "smp_1758"
+        ],
+        "target_ncells": 772,
+        "ref_ncells": 60135
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "vocabulary_size": 19720,
+  "unique_decoder_genes": 19720,
+  "common_measured": 10638,
+  "common_in_decoder": 10601,
+  "duplicate_symbols_per_condition": {
+    "[('Bortezomib', 0.5, 'uM')]": 0,
+    "[('Ixazomib', 0.5, 'uM')]": 0,
+    "[('Trametinib', 0.5, 'uM')]": 0,
+    "[('Binimetinib', 0.5, 'uM')]": 0,
+    "[('Dabrafenib', 0.5, 'uM')]": 0,
+    "[('Encorafenib', 0.5, 'uM')]": 0,
+    "[('Capivasertib', 0.5, 'uM')]": 0,
+    "[('Ipatasertib', 0.5, 'uM')]": 0,
+    "[('AZD-8055', 0.5, 'uM')]": 0,
+    "[('Sapanisertib', 0.5, 'uM')]": 0,
+    "[('Pemigatinib', 0.5, 'uM')]": 0,
+    "[('Futibatinib', 0.5, 'uM')]": 0
+  },
+  "measured_symbols_per_condition": {
+    "[('Bortezomib', 0.5, 'uM')]": 11173,
+    "[('Ixazomib', 0.5, 'uM')]": 10890,
+    "[('Trametinib', 0.5, 'uM')]": 10900,
+    "[('Binimetinib', 0.5, 'uM')]": 10865,
+    "[('Dabrafenib', 0.5, 'uM')]": 10906,
+    "[('Encorafenib', 0.5, 'uM')]": 10656,
+    "[('Capivasertib', 0.5, 'uM')]": 10810,
+    "[('Ipatasertib', 0.5, 'uM')]": 11241,
+    "[('AZD-8055', 0.5, 'uM')]": 10816,
+    "[('Sapanisertib', 0.5, 'uM')]": 11040,
+    "[('Pemigatinib', 0.5, 'uM')]": 11169,
+    "[('Futibatinib', 0.5, 'uM')]": 10934
+  },
+  "mask_seed": 20261219,
+  "key_sha256": "538e659855494e5c6563d7787abebdd6dd52a53279ba72f3f7d2d508c7117017",
+  "measured_sha256": "4e5b92e63690a94e2165818041834550cc52add4b4ab2f04908a6e6af604a792",
+  "decision_sha256": "fed48f012ce740e7a649466b03d88ad798586d564565cbfc6d5dd70751e952ec"
+}

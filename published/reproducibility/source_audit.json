@@ -1,0 +1,397 @@
+{
+  "controls": [
+    {
+      "index": 0,
+      "cell_id": "95_006_105-lib_1873",
+      "cell_line": "A549",
+      "cell_line_id": "CVCL_0023",
+      "genes": 19720,
+      "expressed_genes": 7723,
+      "source_sha256": "0dd09fddd01471257e5ebc46b0028b6d65992295d792be3b327b8327786a5af7",
+      "obs": {
+        "sample": "smp_2645",
+        "plate": "plate12",
+        "cell_name": "A549",
+        "accession": "CVCL_0023",
+        "drug": "DMSO_TF",
+        "pass_filter": "full",
+        "raw_gene_count": 918,
+        "raw_transcript_count": 1322
+      }
+    },
+    {
+      "index": 1,
+      "cell_id": "96_177_108-lib_1873",
+      "cell_line": "A549",
+      "cell_line_id": "CVCL_0023",
+      "genes": 19720,
+      "expressed_genes": 7574,
+      "source_sha256": "d7e542ca292884e4cc104a5dd1905af0568b99ee0028bab8558893b3b0cf7fe5",
+      "obs": {
+        "sample": "smp_2646",
+        "plate": "plate12",
+        "cell_name": "A549",
+        "accession": "CVCL_0023",
+        "drug": "DMSO_TF",
+        "pass_filter": "full",
+        "raw_gene_count": 1451,
+        "raw_transcript_count": 2307
+      }
+    },
+    {
+      "index": 2,
+      "cell_id": "96_165_083-lib_1882",
+      "cell_line": "A549",
+      "cell_line_id": "CVCL_0023",
+      "genes": 19720,
+      "expressed_genes": 7504,
+      "source_sha256": "54a290732efae8e62533ab7360e54a8fb011c791ff1e626c55f61f29cad4c332",
+      "obs": {
+        "sample": "smp_2646",
+        "plate": "plate12",
+        "cell_name": "A549",
+        "accession": "CVCL_0023",
+        "drug": "DMSO_TF",
+        "pass_filter": "full",
+        "raw_gene_count": 1133,
+        "raw_transcript_count": 1644
+      }
+    }
+  ],
+  "prompt_inputs": [
+    {
+      "drug": "Bortezomib",
+      "profile": 0,
+      "pilot": false,
+      "prompt_sha256": "2a415879edab0352b08a88f0ab2eb68c610551f3a07bfa6198628ac44e4a32e0",
+      "tokens": 4133,
+      "available": 12251,
+      "allows_12000": true
+    },
+    {
+      "drug": "Bortezomib",
+      "profile": 1,
+      "pilot": false,
+      "prompt_sha256": "d4c66414369479878465675a4ab0afc430fa0bb47b95c81b7a10f9c879ca85db",
+      "tokens": 4133,
+      "available": 12251,
+      "allows_12000": true
+    },
+    {
+      "drug": "Bortezomib",
+      "profile": 2,
+      "pilot": false,
+      "prompt_sha256": "a80e06fefdaefeff3e79ec037ae95ace743ce9e6e8bb4571233ff55b4d857b56",
+      "tokens": 4133,
+      "available": 12251,
+      "allows_12000": true
+    },
+    {
+      "drug": "Ixazomib",
+      "profile": 0,
+      "pilot": false,
+      "prompt_sha256": "92cbca5ef04e98caf2fdb1ea39cfb7429cfa12da5308cfb774b9e032a1ccf535",
+      "tokens": 4130,
+      "available": 12254,
+      "allows_12000": true
+    },
+    {
+      "drug": "Ixazomib",
+      "profile": 1,
+      "pilot": false,
+      "prompt_sha256": "39a9ab520a2163d9f5cbb463340a058e0ee053ecc440a4ae485b08e197886fff",
+      "tokens": 4130,
+      "available": 12254,
+      "allows_12000": true
+    },
+    {
+      "drug": "Ixazomib",
+      "profile": 2,
+      "pilot": false,
+      "prompt_sha256": "abb2cf111127edd0bf6ecb2c1aa4beb60909be48ab8142511aeba1ed743369b4",
+      "tokens": 4130,
+      "available": 12254,
+      "allows_12000": true
+    },
+    {
+      "drug": "Trametinib",
+      "profile": 0,
+      "pilot": false,
+      "prompt_sha256": "3106763ec6084081e907b3c8a0c1256c691e73d1d34cee6237ca8eaad77d8298",
+      "tokens": 4156,
+      "available": 12228,
+      "allows_12000": true
+    },
+    {
+      "drug": "Trametinib",
+      "profile": 1,
+      "pilot": false,
+      "prompt_sha256": "3173dc1fee849972e6762e6d677fe47b5fbae289798861b85af58fc3bccf7199",
+      "tokens": 4156,
+      "available": 12228,
+      "allows_12000": true
+    },
+    {
+      "drug": "Trametinib",
+      "profile": 2,
+      "pilot": false,
+      "prompt_sha256": "8e029bb7a3ffc6fbac8de5024f69641353d6faf20d04115a0e292c566d2ed6ad",
+      "tokens": 4156,
+      "available": 12228,
+      "allows_12000": true
+    },
+    {
+      "drug": "Binimetinib",
+      "profile": 0,
+      "pilot": false,
+      "prompt_sha256": "c9e71b99a81d3a298079946cae6c4d698c8787ce857bd762d7bdcc4d7f554be8",
+      "tokens": 4132,
+      "available": 12252,
+      "allows_12000": true
+    },
+    {
+      "drug": "Binimetinib",
+      "profile": 1,
+      "pilot": false,
+      "prompt_sha256": "fcf5df7a9c1288e07e0c3bdb1c52c7ca7170d3297a8fc7dd033dbccde0d74d9c",
+      "tokens": 4132,
+      "available": 12252,
+      "allows_12000": true
+    },
+    {
+      "drug": "Binimetinib",
+      "profile": 2,
+      "pilot": false,
+      "prompt_sha256": "ce34d28887dd87c4cada14c64b221ca90621623dce8b3321e78ae56c121cd13f",
+      "tokens": 4132,
+      "available": 12252,
+      "allows_12000": true
+    },
+    {
+      "drug": "Dabrafenib",
+      "profile": 0,
+      "pilot": false,
+      "prompt_sha256": "663b5c5938891de99fa8539e4d1544b4f80e1eb74263f390fec63de2cf1260c8",
+      "tokens": 4148,
+      "available": 12236,
+      "allows_12000": true
+    },
+    {
+      "drug": "Dabrafenib",
+      "profile": 1,
+      "pilot": false,
+      "prompt_sha256": "ab6500eb7c927e41a1901bc2d39c3a3bea181c6e65da38bcda47c65078441219",
+      "tokens": 4148,
+      "available": 12236,
+      "allows_12000": true
+    },
+    {
+      "drug": "Dabrafenib",
+      "profile": 2,
+      "pilot": false,
+      "prompt_sha256": "259fd121725b37b040be98e57404c8ff01e3d50664f5068ce4ef0d1f27a1dade",
+      "tokens": 4148,
+      "available": 12236,
+      "allows_12000": true
+    },
+    {
+      "drug": "Encorafenib",
+      "profile": 0,
+      "pilot": false,
+      "prompt_sha256": "d4248d661f9e82166526b765802340589ab5329fc727964a8ff7b0afcc42ea11",
+      "tokens": 4149,
+      "available": 12235,
+      "allows_12000": true
+    },
+    {
+      "drug": "Encorafenib",
+      "profile": 1,
+      "pilot": false,
+      "prompt_sha256": "94e8fa13d4f354b0ff0cd49d7774ad4f2ed8800f10e7a673150c94b91b800b4e",
+      "tokens": 4149,
+      "available": 12235,
+      "allows_12000": true
+    },
+    {
+      "drug": "Encorafenib",
+      "profile": 2,
+      "pilot": false,
+      "prompt_sha256": "6c93161cd6b594ef38ca16da470c5d8d71fb78ad20c25b668b8a5b2e29eed030",
+      "tokens": 4149,
+      "available": 12235,
+      "allows_12000": true
+    },
+    {
+      "drug": "Capivasertib",
+      "profile": 0,
+      "pilot": false,
+      "prompt_sha256": "7291471ca8d7964a377ba90e67b59126fff03e91e60f5e7a1e6c91a1c85747a6",
+      "tokens": 4136,
+      "available": 12248,
+      "allows_12000": true
+    },
+    {
+      "drug": "Capivasertib",
+      "profile": 1,
+      "pilot": false,
+      "prompt_sha256": "dc5bff68844f63b779a77e4aa645ceca6198d17b92fff2ad9dcda24a59c64178",
+      "tokens": 4136,
+      "available": 12248,
+      "allows_12000": true
+    },
+    {
+      "drug": "Capivasertib",
+      "profile": 2,
+      "pilot": false,
+      "prompt_sha256": "699d5fe1bf32fd583a7945550c4ca0a85509506d798e34649cc6781b2f0994bd",
+      "tokens": 4136,
+      "available": 12248,
+      "allows_12000": true
+    },
+    {
+      "drug": "Ipatasertib",
+      "profile": 0,
+      "pilot": false,
+      "prompt_sha256": "cb15ed7e3f42a179bf1ae2db763b656cd552360294b5509aae0e27b7068f6075",
+      "tokens": 4141,
+      "available": 12243,
+      "allows_12000": true
+    },
+    {
+      "drug": "Ipatasertib",
+      "profile": 1,
+      "pilot": false,
+      "prompt_sha256": "96851838dad8225e381f1ccc9c4e14581a1d395e77cd0580a8f981e6f4efef56",
+      "tokens": 4141,
+      "available": 12243,
+      "allows_12000": true
+    },
+    {
+      "drug": "Ipatasertib",
+      "profile": 2,
+      "pilot": false,
+      "prompt_sha256": "699924d9442c972815561fc6260832312ba2c2f161126e781de83a4849e45385",
+      "tokens": 4141,
+      "available": 12243,
+      "allows_12000": true
+    },
+    {
+      "drug": "AZD-8055",
+      "profile": 0,
+      "pilot": false,
+      "prompt_sha256": "badc4348987a99c03a27cbf5869f5d473611828085ab41b25951e908a405b1d1",
+      "tokens": 4136,
+      "available": 12248,
+      "allows_12000": true
+    },
+    {
+      "drug": "AZD-8055",
+      "profile": 1,
+      "pilot": false,
+      "prompt_sha256": "8bf1d80abf7e3a6d3e47f60e3b77ee0bebb30e8d40192bf03ff10486ead3f792",
+      "tokens": 4136,
+      "available": 12248,
+      "allows_12000": true
+    },
+    {
+      "drug": "AZD-8055",
+      "profile": 2,
+      "pilot": false,
+      "prompt_sha256": "c7937d9858c4a52ab52c792e568829265f3bec5fc90ad654baab0cb3a75258e7",
+      "tokens": 4136,
+      "available": 12248,
+      "allows_12000": true
+    },
+    {
+      "drug": "Sapanisertib",
+      "profile": 0,
+      "pilot": false,
+      "prompt_sha256": "7e9fd6d111a5238a9b61721a9ccc000b7be65553f2b96cef3bec09be2ba32fc2",
+      "tokens": 4131,
+      "available": 12253,
+      "allows_12000": true
+    },
+    {
+      "drug": "Sapanisertib",
+      "profile": 1,
+      "pilot": false,
+      "prompt_sha256": "4ef77f5929130f1158786c4feab325abf12cd7161d169610af10ae154ca71203",
+      "tokens": 4131,
+      "available": 12253,
+      "allows_12000": true
+    },
+    {
+      "drug": "Sapanisertib",
+      "profile": 2,
+      "pilot": false,
+      "prompt_sha256": "f0e65bb4a18fcf9b38be9660fbf46e6548f39516e551a3f3f2d735127b2f9e1f",
+      "tokens": 4131,
+      "available": 12253,
+      "allows_12000": true
+    },
+    {
+      "drug": "Pemigatinib",
+      "profile": 0,
+      "pilot": false,
+      "prompt_sha256": "2559be14de9a6f3365a114309e6a5d5b4452fcef6905bd6f96840dbf6b5802eb",
+      "tokens": 4145,
+      "available": 12239,
+      "allows_12000": true
+    },
+    {
+      "drug": "Pemigatinib",
+      "profile": 1,
+      "pilot": false,
+      "prompt_sha256": "1b7b50675a2e8e2bba44a6907250bc9e05cf58fd04116c2b54dfdac64b600a6a",
+      "tokens": 4145,
+      "available": 12239,
+      "allows_12000": true
+    },
+    {
+      "drug": "Pemigatinib",
+      "profile": 2,
+      "pilot": false,
+      "prompt_sha256": "e5a3afd5b685c2cab4fd373a7321e71581e4d69a8f5ed0c398e4900e60009e1e",
+      "tokens": 4145,
+      "available": 12239,
+      "allows_12000": true
+    },
+    {
+      "drug": "Futibatinib",
+      "profile": 0,
+      "pilot": false,
+      "prompt_sha256": "d44536ac9b1826ce8523a758fad74ddb718f615e7d3458da4ce8b984c5479af8",
+      "tokens": 4141,
+      "available": 12243,
+      "allows_12000": true
+    },
+    {
+      "drug": "Futibatinib",
+      "profile": 1,
+      "pilot": false,
+      "prompt_sha256": "60c33fe3c274acb39bed47d3d9eb8bb3c3f9b87b40e46d48181d9b55bdd8cb17",
+      "tokens": 4141,
+      "available": 12243,
+      "allows_12000": true
+    },
+    {
+      "drug": "Futibatinib",
+      "profile": 2,
+      "pilot": false,
+      "prompt_sha256": "10c7517b8abc3bcf7b19d0218fd25f4649cf7c7c49c1682c128d43d89ac45cf9",
+      "tokens": 4141,
+      "available": 12243,
+      "allows_12000": true
+    },
+    {
+      "drug": "4EGI-1",
+      "profile": 0,
+      "pilot": true,
+      "prompt_sha256": "8c60c9107108aead8543defc7680e5ebe8ed7ad29ae3443101cbb7ec08737388",
+      "tokens": 4143,
+      "available": 12241,
+      "allows_12000": true
+    }
+  ],
+  "full_budget_panel_jobs": 72
+}

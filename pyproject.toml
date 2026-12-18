@@ -1,0 +1,7 @@
+[project]
+name = "cellgemma-blind-drug-identification"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["torch","transformers","accelerate","safetensors","huggingface_hub","numpy","pandas","pyarrow","duckdb","scipy","rdkit","psutil","pytest","matplotlib","requests","imageio-ffmpeg","pillow","jinja2","reportlab","pymupdf","playwright","python-pptx"]
+[tool.pytest.ini_options]
+pythonpath=["."]

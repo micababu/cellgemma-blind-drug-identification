@@ -1,0 +1,7 @@
+{
+  "measured_sha256": "4e5b92e63690a94e2165818041834550cc52add4b4ab2f04908a6e6af604a792",
+  "genes": 10601,
+  "conditions": 12,
+  "values": 127212,
+  "verified_by": "Independent PyArrow read and pandas pivot, row multiset equality"
+}
