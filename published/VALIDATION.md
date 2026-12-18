@@ -14,7 +14,7 @@ The original local workflow verified both independent pilot calls and all 72 pan
 
 ## Audit boundaries
 
-The [public verification script](../scripts/check_published.py) checks score-level claims with the archived matrices. The [full local check](../scripts/independent_panel_check.py) requires original run files and contains expectations specific to this fixed study. Model downloads and measured expression values are excluded from this public archive. Some hashes therefore refer to files that can only be checked locally.
+The [public verification script](../scripts/check_published.py) checks score-level claims with the archived matrices. The [replay](../DOWNLOADS.md) uses archived model outputs and retrieves the reference data, tokenizer and controls from their original hosts. The independent panel checker contains expectations specific to this fixed study. The archived masking key is available for retrospective verification. A fresh run keeps the analysis key separate until the scores are sealed.
 
 For the public package, we separated published results from new outputs, removed machine-specific installation paths, made the hardware check record the current Apple Silicon machine, and made data-dependent tests skip when the required assets are absent. The setup and validation commands passed with cached source assets and the pinned model. No new model predictions were generated during publication. The original paper and three results files are unchanged.
 

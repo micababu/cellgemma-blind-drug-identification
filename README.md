@@ -2,7 +2,7 @@
 
 **Michał Babula · MOSAIC** · Independent retrospective study · 18 December 2026
 
-[Research paper](published/report.pdf) · [Read on GitHub](published/report.md) · [Supplement](published/supplement.md) · [Protocol](PROTOCOL.md)
+[Data and weights](DOWNLOADS.md) · [Research paper](published/report.pdf) · [Read on GitHub](published/report.md) · [Supplement](published/supplement.md) · [Protocol](PROTOCOL.md)
 
 ## Can a predicted change in gene activity identify the drug?
 
@@ -40,7 +40,7 @@ Run from the repository root with Python 3.12. This check uses the standard libr
 python3 scripts/check_published.py
 ```
 
-It verifies the archived result hashes and recalculates coverage, winners, class matches, pair margins and permutation counts from the published scores. Rebuilding gene-level correlations requires the upstream data and locally generated predictions.
+It verifies the archived result hashes and recalculates coverage, winners, class matches, pair margins and permutation counts from the published scores. The replay below rebuilds gene-level correlations from the archived predictions and upstream reference data.
 
 | Evidence | Files |
 |---|---|
@@ -48,6 +48,15 @@ It verifies the archived result hashes and recalculates coverage, winners, class
 | Trial records and scores | [Primary](published/results/primary_8192.json) · [Extended](published/results/extended_12000.json) · [Change between cutoffs](published/results/comparison.json) |
 | Figures | [Design](published/figures/01-design.png) · [Matches](published/figures/02-matching.png) · [Pairs](published/figures/03-pairs.png) · [Chance](published/figures/04-chance.png) · [Extra time](published/figures/05-extension.png) · [Performance](published/figures/06-performance.png) |
 | Checks and provenance | [Validation](published/VALIDATION.md) · [Data and chemistry](published/reproducibility/BIOLOGY.md) · [Technical review](published/reproducibility/ML_REVIEW.md) · [Pilot](published/reproducibility/PILOT.md) · [Hashes](published/manifests/) |
+
+## Replay without new inference
+
+[Download the original evidence, datasets and weights](DOWNLOADS.md). The public archives include the original generations, checkpoint prefixes, exclusions, decoded predictions and Tahoe decoder weights. To rebuild both analyses, install the pinned environment and run the replay. It downloads about 589 MB of upstream files, including the measured A549 reference.
+
+```sh
+uv sync --frozen --python 3.12
+.venv/bin/python scripts/restore.py replay
+```
 
 ## Running the experiment locally
 
@@ -68,6 +77,6 @@ The published study is under `published/`. Paths inside its original manifests a
 
 ## Data and attribution
 
-[Tahoe-100M](https://huggingface.co/datasets/tahoebio/Tahoe-100M) supplied metadata. [Arc Institute PIE](https://huggingface.co/datasets/arcinstitute/PIE_tahoe100m) supplied measured changes. The model weights, source datasets, raw generations, checkpoints and exports containing measured gene values stay outside this repository. The code can generate the full local explorer and gene-level figure.
+[Tahoe-100M](https://huggingface.co/datasets/tahoebio/Tahoe-100M) supplied metadata. [Arc Institute PIE](https://huggingface.co/datasets/arcinstitute/PIE_tahoe100m) supplied measured changes. The large model shards and reference data are available through pinned upstream links. The replay reconstructs the measured subset locally. The code can generate the full local explorer and gene-level figure.
 
 See [CITATION.cff](CITATION.cff), [copyright and reuse terms](LICENSE) and [third-party license](THIRD_PARTY_APACHE_2.txt).

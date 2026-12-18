@@ -39,3 +39,6 @@ DELIVERY.html
 /interactive_report/
 /metadata/*
 !/metadata/eligibility.md
+
+/replication/
+/optional/
